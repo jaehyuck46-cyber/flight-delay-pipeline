@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-01T13:06:58+09:00",
+    "generated_at": "2026-12-02T08:01:35+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,48 +9,42 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-01T13:06:55+09:00",
+      "last_success": "2026-12-02T08:01:34+09:00",
       "elapsed_min": 0,
       "failures_24h": 0,
       "status": "ok"
     },
     "weather": {
-      "last_obs": "2026-11-30T23:00:00+09:00",
-      "elapsed_min": 846,
+      "last_obs": "2026-12-01T23:00:00+09:00",
+      "elapsed_min": 541,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 56,
+      "arrived": 5,
       "delayed": 0,
       "delay_rate_pct": 0.0,
-      "avg_delay_min": -10.3
+      "avg_delay_min": -20.0
     },
     "cumulative": {
-      "arrived": 17198,
-      "delayed": 2461,
-      "delay_rate_pct": 14.3,
-      "avg_delay_min": 0.1,
+      "arrived": 17321,
+      "delayed": 2467,
+      "delay_rate_pct": 14.2,
+      "avg_delay_min": 0.0,
       "since": "2026-08-26"
     }
   },
   "latest_weather": {
-    "obs_time": "2026-11-30T23:00:00+09:00",
-    "temp_c": 12.9,
+    "obs_time": "2026-12-01T23:00:00+09:00",
+    "temp_c": 5.0,
     "rain_mm": 0.0,
-    "wind_ms": 3.8,
-    "humidity_pct": 83,
-    "cloud_0_10": 8,
-    "visibility_m": 9230
+    "wind_ms": 0.4,
+    "humidity_pct": 41,
+    "cloud_0_10": 4,
+    "visibility_m": 41060
   },
   "daily_trend": [
-    {
-      "date": "2026-11-02",
-      "arrived": 171,
-      "delay_rate_pct": 8.8,
-      "rain_mm": 0.0
-    },
     {
       "date": "2026-11-03",
       "arrived": 179,
@@ -221,7 +215,13 @@
     },
     {
       "date": "2026-12-01",
-      "arrived": 56,
+      "arrived": 174,
+      "delay_rate_pct": 3.4,
+      "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-02",
+      "arrived": 5,
       "delay_rate_pct": 0.0,
       "rain_mm": null
     }
@@ -229,27 +229,27 @@
   "by_airline": [
     {
       "name": "에어서울",
-      "arrived": 350,
-      "delay_rate_pct": 31.4
+      "arrived": 353,
+      "delay_rate_pct": 31.2
     },
     {
       "name": "상해항공",
-      "arrived": 94,
-      "delay_rate_pct": 24.5
+      "arrived": 95,
+      "delay_rate_pct": 24.2
     },
     {
       "name": "이스타항공",
-      "arrived": 2017,
-      "delay_rate_pct": 23.7
+      "arrived": 2029,
+      "delay_rate_pct": 23.6
     },
     {
       "name": "진에어",
-      "arrived": 1201,
-      "delay_rate_pct": 21.5
+      "arrived": 1207,
+      "delay_rate_pct": 21.4
     },
     {
       "name": "제주항공",
-      "arrived": 2615,
+      "arrived": 2634,
       "delay_rate_pct": 21.3
     },
     {
@@ -259,18 +259,18 @@
     },
     {
       "name": "트리니티항공",
-      "arrived": 1324,
-      "delay_rate_pct": 13.4
+      "arrived": 1336,
+      "delay_rate_pct": 13.2
     },
     {
       "name": "대한항공",
-      "arrived": 3524,
+      "arrived": 3554,
       "delay_rate_pct": 11.7
     },
     {
       "name": "아시아나항공",
-      "arrived": 2252,
-      "delay_rate_pct": 9.5
+      "arrived": 2269,
+      "delay_rate_pct": 9.4
     },
     {
       "name": "타이거에어 타이완",
@@ -284,12 +284,12 @@
     },
     {
       "name": "에어부산",
-      "arrived": 1219,
-      "delay_rate_pct": 7.7
+      "arrived": 1231,
+      "delay_rate_pct": 7.6
     },
     {
       "name": "일본항공",
-      "arrived": 296,
+      "arrived": 298,
       "delay_rate_pct": 7.4
     },
     {
@@ -299,12 +299,12 @@
     },
     {
       "name": "피치항공",
-      "arrived": 585,
+      "arrived": 588,
       "delay_rate_pct": 4.6
     },
     {
       "name": "전일본공수",
-      "arrived": 294,
+      "arrived": 296,
       "delay_rate_pct": 4.1
     },
     {
@@ -314,12 +314,12 @@
     },
     {
       "name": "에바항공",
-      "arrived": 54,
-      "delay_rate_pct": 1.9
+      "arrived": 55,
+      "delay_rate_pct": 1.8
     },
     {
       "name": "섬에어",
-      "arrived": 382,
+      "arrived": 385,
       "delay_rate_pct": 1.8
     },
     {
@@ -336,12 +336,12 @@
   "by_hour": [
     {
       "hour": 7,
-      "arrived": 238,
+      "arrived": 240,
       "delay_rate_pct": 0.8
     },
     {
       "hour": 8,
-      "arrived": 609,
+      "arrived": 612,
       "delay_rate_pct": 3.9
     },
     {
@@ -361,58 +361,58 @@
     },
     {
       "hour": 12,
-      "arrived": 1110,
+      "arrived": 1111,
       "delay_rate_pct": 9.5
     },
     {
       "hour": 13,
-      "arrived": 1272,
+      "arrived": 1284,
       "delay_rate_pct": 15.5
     },
     {
       "hour": 14,
-      "arrived": 1406,
-      "delay_rate_pct": 19.0
-    },
-    {
-      "hour": 15,
-      "arrived": 557,
-      "delay_rate_pct": 21.4
-    },
-    {
-      "hour": 16,
-      "arrived": 1018,
-      "delay_rate_pct": 14.9
-    },
-    {
-      "hour": 17,
-      "arrived": 1216,
+      "arrived": 1421,
       "delay_rate_pct": 18.8
     },
     {
-      "hour": 18,
-      "arrived": 1520,
+      "hour": 15,
+      "arrived": 563,
       "delay_rate_pct": 21.5
+    },
+    {
+      "hour": 16,
+      "arrived": 1024,
+      "delay_rate_pct": 14.8
+    },
+    {
+      "hour": 17,
+      "arrived": 1230,
+      "delay_rate_pct": 18.7
+    },
+    {
+      "hour": 18,
+      "arrived": 1535,
+      "delay_rate_pct": 21.3
     },
     {
       "hour": 19,
-      "arrived": 923,
-      "delay_rate_pct": 21.5
+      "arrived": 933,
+      "delay_rate_pct": 21.2
     },
     {
       "hour": 20,
-      "arrived": 673,
-      "delay_rate_pct": 16.8
+      "arrived": 680,
+      "delay_rate_pct": 16.6
     },
     {
       "hour": 21,
-      "arrived": 1449,
-      "delay_rate_pct": 13.0
+      "arrived": 1464,
+      "delay_rate_pct": 12.8
     },
     {
       "hour": 22,
-      "arrived": 1772,
-      "delay_rate_pct": 16.8
+      "arrived": 1789,
+      "delay_rate_pct": 16.6
     }
   ],
   "weather_effect": {
@@ -422,11 +422,11 @@
       "avg_delay_min": 7.9
     },
     "clear": {
-      "flights": 16356,
-      "delay_rate_pct": 13.8,
-      "avg_delay_min": -0.2
+      "flights": 16530,
+      "delay_rate_pct": 13.7,
+      "avg_delay_min": -0.3
     },
-    "p_value": 3e-18,
+    "p_value": 1.1e-18,
     "rain_days": 16
   }
 }
