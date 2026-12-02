@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-02T08:01:35+09:00",
+    "generated_at": "2026-12-03T03:08:03+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,40 +9,40 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-02T08:01:34+09:00",
+      "last_success": "2026-12-03T03:08:00+09:00",
       "elapsed_min": 0,
       "failures_24h": 0,
       "status": "ok"
     },
     "weather": {
-      "last_obs": "2026-12-01T23:00:00+09:00",
-      "elapsed_min": 541,
+      "last_obs": "2026-12-02T09:00:00+09:00",
+      "elapsed_min": 1088,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 5,
+      "arrived": 0,
       "delayed": 0,
-      "delay_rate_pct": 0.0,
-      "avg_delay_min": -20.0
+      "delay_rate_pct": null,
+      "avg_delay_min": null
     },
     "cumulative": {
-      "arrived": 17321,
-      "delayed": 2467,
-      "delay_rate_pct": 14.2,
-      "avg_delay_min": 0.0,
+      "arrived": 17484,
+      "delayed": 2471,
+      "delay_rate_pct": 14.1,
+      "avg_delay_min": -0.0,
       "since": "2026-08-26"
     }
   },
   "latest_weather": {
-    "obs_time": "2026-12-01T23:00:00+09:00",
-    "temp_c": 5.0,
+    "obs_time": "2026-12-02T09:00:00+09:00",
+    "temp_c": 5.8,
     "rain_mm": 0.0,
-    "wind_ms": 0.4,
-    "humidity_pct": 41,
+    "wind_ms": 2.2,
+    "humidity_pct": 42,
     "cloud_0_10": 4,
-    "visibility_m": 41060
+    "visibility_m": 28930
   },
   "daily_trend": [
     {
@@ -221,36 +221,36 @@
     },
     {
       "date": "2026-12-02",
-      "arrived": 5,
-      "delay_rate_pct": 0.0,
-      "rain_mm": null
+      "arrived": 168,
+      "delay_rate_pct": 2.4,
+      "rain_mm": 0.0
     }
   ],
   "by_airline": [
     {
       "name": "에어서울",
-      "arrived": 353,
-      "delay_rate_pct": 31.2
+      "arrived": 357,
+      "delay_rate_pct": 30.8
     },
     {
       "name": "상해항공",
-      "arrived": 95,
-      "delay_rate_pct": 24.2
+      "arrived": 96,
+      "delay_rate_pct": 24.0
     },
     {
       "name": "이스타항공",
-      "arrived": 2029,
-      "delay_rate_pct": 23.6
+      "arrived": 2047,
+      "delay_rate_pct": 23.4
     },
     {
       "name": "진에어",
-      "arrived": 1207,
-      "delay_rate_pct": 21.4
+      "arrived": 1216,
+      "delay_rate_pct": 21.2
     },
     {
       "name": "제주항공",
-      "arrived": 2634,
-      "delay_rate_pct": 21.3
+      "arrived": 2658,
+      "delay_rate_pct": 21.1
     },
     {
       "name": "파라타항공",
@@ -259,18 +259,18 @@
     },
     {
       "name": "트리니티항공",
-      "arrived": 1336,
+      "arrived": 1352,
       "delay_rate_pct": 13.2
     },
     {
       "name": "대한항공",
-      "arrived": 3554,
-      "delay_rate_pct": 11.7
+      "arrived": 3590,
+      "delay_rate_pct": 11.6
     },
     {
       "name": "아시아나항공",
-      "arrived": 2269,
-      "delay_rate_pct": 9.4
+      "arrived": 2291,
+      "delay_rate_pct": 9.3
     },
     {
       "name": "타이거에어 타이완",
@@ -279,18 +279,18 @@
     },
     {
       "name": "중국동방항공",
-      "arrived": 98,
-      "delay_rate_pct": 8.2
-    },
-    {
-      "name": "에어부산",
-      "arrived": 1231,
-      "delay_rate_pct": 7.6
+      "arrived": 99,
+      "delay_rate_pct": 8.1
     },
     {
       "name": "일본항공",
-      "arrived": 298,
-      "delay_rate_pct": 7.4
+      "arrived": 301,
+      "delay_rate_pct": 7.6
+    },
+    {
+      "name": "에어부산",
+      "arrived": 1244,
+      "delay_rate_pct": 7.6
     },
     {
       "name": "티웨이항공",
@@ -299,27 +299,27 @@
     },
     {
       "name": "피치항공",
-      "arrived": 588,
-      "delay_rate_pct": 4.6
+      "arrived": 594,
+      "delay_rate_pct": 4.5
     },
     {
       "name": "전일본공수",
-      "arrived": 296,
-      "delay_rate_pct": 4.1
+      "arrived": 299,
+      "delay_rate_pct": 4.0
     },
     {
       "name": "중국국제항공",
-      "arrived": 96,
+      "arrived": 97,
       "delay_rate_pct": 2.1
     },
     {
-      "name": "에바항공",
-      "arrived": 55,
+      "name": "섬에어",
+      "arrived": 389,
       "delay_rate_pct": 1.8
     },
     {
-      "name": "섬에어",
-      "arrived": 385,
+      "name": "에바항공",
+      "arrived": 56,
       "delay_rate_pct": 1.8
     },
     {
@@ -329,7 +329,7 @@
     },
     {
       "name": "중국남방항공",
-      "arrived": 98,
+      "arrived": 99,
       "delay_rate_pct": 0.0
     }
   ],
@@ -341,78 +341,78 @@
     },
     {
       "hour": 8,
-      "arrived": 612,
+      "arrived": 616,
       "delay_rate_pct": 3.9
     },
     {
       "hour": 9,
-      "arrived": 911,
+      "arrived": 919,
       "delay_rate_pct": 4.6
     },
     {
       "hour": 10,
-      "arrived": 1215,
+      "arrived": 1227,
       "delay_rate_pct": 7.3
     },
     {
       "hour": 11,
-      "arrived": 1309,
-      "delay_rate_pct": 8.6
+      "arrived": 1322,
+      "delay_rate_pct": 8.5
     },
     {
       "hour": 12,
-      "arrived": 1111,
-      "delay_rate_pct": 9.5
+      "arrived": 1122,
+      "delay_rate_pct": 9.4
     },
     {
       "hour": 13,
-      "arrived": 1284,
-      "delay_rate_pct": 15.5
+      "arrived": 1296,
+      "delay_rate_pct": 15.4
     },
     {
       "hour": 14,
-      "arrived": 1421,
-      "delay_rate_pct": 18.8
-    },
-    {
-      "hour": 15,
-      "arrived": 563,
-      "delay_rate_pct": 21.5
-    },
-    {
-      "hour": 16,
-      "arrived": 1024,
-      "delay_rate_pct": 14.8
-    },
-    {
-      "hour": 17,
-      "arrived": 1230,
+      "arrived": 1436,
       "delay_rate_pct": 18.7
     },
     {
-      "hour": 18,
-      "arrived": 1535,
+      "hour": 15,
+      "arrived": 569,
       "delay_rate_pct": 21.3
     },
     {
+      "hour": 16,
+      "arrived": 1032,
+      "delay_rate_pct": 14.7
+    },
+    {
+      "hour": 17,
+      "arrived": 1243,
+      "delay_rate_pct": 18.5
+    },
+    {
+      "hour": 18,
+      "arrived": 1547,
+      "delay_rate_pct": 21.1
+    },
+    {
       "hour": 19,
-      "arrived": 933,
-      "delay_rate_pct": 21.2
+      "arrived": 944,
+      "delay_rate_pct": 21.0
     },
     {
       "hour": 20,
-      "arrived": 680,
+      "arrived": 687,
       "delay_rate_pct": 16.6
     },
     {
       "hour": 21,
-      "arrived": 1464,
-      "delay_rate_pct": 12.8
+      "arrived": 1478,
+      "delay_rate_pct": 12.7
     },
     {
       "hour": 22,
-      "arrived": 1789,
-      "delay_rate_pct": 16.6
+      "arrived": 1806,
+      "delay_rate_pct": 16.5
     }
   ],
   "weather_effect": {
@@ -422,11 +422,11 @@
       "avg_delay_min": 7.9
     },
     "clear": {
-      "flights": 16530,
+      "flights": 16544,
       "delay_rate_pct": 13.7,
       "avg_delay_min": -0.3
     },
-    "p_value": 1.1e-18,
+    "p_value": 9.6e-19,
     "rain_days": 16
   }
 }
