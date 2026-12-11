@@ -15,6 +15,7 @@ import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from airlines import SQL_GROUP_KEY, SQL_JOIN, SQL_LABEL, attach_airline_map
 from brief import KST_OFFSET, VIS_UNIT_M
 from db import log_arrival_cond
 from data_brief import (BASE_WHERE, D15_MIN, DB_PATH, DELAY_EXPR, MIN_AIRLINE_SAMPLE,
@@ -210,17 +211,22 @@ def build_daily_trend(conn):
 
 
 def build_by_airline(conn):
+    # 항공사는 IATA 코드 기준으로 묶는다 (airlines.csv, 티웨이·트리니티 = TW 하나)
+    attach_airline_map(conn)
     rows = conn.execute(f"""
         WITH base AS (
-            SELECT airline, {DELAY_EXPR} AS delay_min FROM flights WHERE {BASE_WHERE}
+            SELECT {SQL_GROUP_KEY} AS grp, {SQL_LABEL} AS airline, {DELAY_EXPR} AS delay_min
+            FROM flights {SQL_JOIN}
+            WHERE {BASE_WHERE}
         )
-        SELECT airline, {DELAY_AGG}
+        SELECT MAX(airline) AS airline, grp AS iata, {DELAY_AGG}
         FROM base
-        GROUP BY airline
+        GROUP BY grp
         HAVING COUNT(*) >= {MIN_AIRLINE_SAMPLE}
         ORDER BY 1.0 * delayed / n DESC
     """).fetchall()
     return [{"name": r["airline"],
+             "iata": r["iata"],
              "arrived": r["n"],
              "delay_rate_pct": round1(100.0 * r["delayed"] / r["n"])} for r in rows]
 
