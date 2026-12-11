@@ -63,6 +63,9 @@ def fetch_departures(path, max_pages=25):
         status, text = fetch_page(path, page)
         if page == 1:
             say(f"[dep] HTTP {status}")
+        if status != 200:
+            say(f"[dep] 200이 아닌 응답 본문 (앞 300자): {text[:300]!r}")
+            return None
         try:
             root = ET.fromstring(text)
         except ET.ParseError:
@@ -71,7 +74,9 @@ def fetch_departures(path, max_pages=25):
         code, msg = root.findtext(".//resultCode"), root.findtext(".//resultMsg")
         if page == 1:
             say(f"[dep] resultCode={code} resultMsg={msg}")
-        if code and code != "00":
+        if code != "00":
+            if code is None:
+                say(f"[dep] resultCode가 없는 응답 (앞 300자): {text[:300]!r}")
             return None
         if total is None:
             total = int(root.findtext(".//totalCount") or 0)
