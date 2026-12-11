@@ -31,6 +31,10 @@ SENSITIVITY_EXCLUDE_DATES = ("20261018",)
 
 # 시간대별 비 효과 확인용 구간 (계획 시각 KST, 양끝 포함). 예: "07-11"은 7~11시.
 # 비 온 편이 지연 많은 시간대(예: 14시)에 몰려서 비 효과가 과장된 건 아닌지 보려는 것.
+# 비 올 때 결항 날짜별 분포: 많은 날 몇 개를 보여줄지, 그 비중이 몇 % 이상이면 '몰림'으로 볼지.
+RAIN_CANCEL_TOP_DAYS = 2
+RAIN_CANCEL_CLUSTER_PCT = 50
+
 HOUR_BANDS = [("07-11", 7, 11), ("12-15", 12, 15), ("16-19", 16, 19), ("20-22", 20, 22)]
 HOUR_BAND_MIN_SAMPLE = 30   # 구간 안에서 이 편수 미만인 그룹은 '⚠ 표본 부족'
 
@@ -502,6 +506,34 @@ def brief_weather_join(conn):
           + _rjust(ratio_txt(cancel_all, "cancelled"), 16) + _rjust(ratio_txt(cancel_all, "pre_cancelled"), 16))
     # 사전결항은 보통 며칠 전에 확정돼서, 계획 시각의 날씨를 보고 정한 게 아닐 가능성이 크다.
     print("    (참고: 사전결항은 날씨 인과 약함 — 며칠 전 확정되는 경우가 많음)")
+
+    # ── 비 올 때 결항의 날짜별 분포 ──
+    # 결항 편수가 적어서, 한두 날의 사건(폭우·태풍 등)에 몰려 있으면 위 결항률 배수는
+    # '편 단위로 독립'이라는 가정이 깨진다. 그래서 편수와 함께 '사건 일수'를 보여준다.
+    # 날씨와 엮을 땐 당일 결항만 의미 있어서 사전결항은 뺀다. 민감도 날짜도 포함해 전부 센다.
+    by_date = conn.execute(f"""
+        SELECT substr(f.scheduled_dt, 1, 8) AS ymd, COUNT(*) AS n
+        FROM flights f
+        JOIN weather w
+          ON w.stn_id = '{WEATHER_STN}' AND substr(w.obs_time, 1, 10) = substr(f.scheduled_dt, 1, 10)
+        WHERE f.status = '결항' AND length(f.scheduled_dt) = 12 AND w.rain > 0
+        GROUP BY ymd
+        ORDER BY n DESC, ymd
+    """).fetchall()
+    total_rc = sum(r["n"] for r in by_date)
+    print(f"  [비 올 때 결항(당일)의 날짜별 분포] {days} 포함")
+    if total_rc == 0:
+        print("    ⚠ 데이터 부족")
+    else:
+        top = by_date[:RAIN_CANCEL_TOP_DAYS]
+        top_n = sum(r["n"] for r in top)
+        row("    결항 편수 / 사건 일수", f"{total_rc:,}편 / {len(by_date)}일")
+        row("    많은 날", ", ".join(f"{fmt_ymd(r['ymd'])} {r['n']}편" for r in top))
+        share = 100.0 * top_n / total_rc
+        row(f"    상위 {len(top)}일 비중", f"{share:.0f}%")
+        if share >= RAIN_CANCEL_CLUSTER_PCT:
+            print(f"    → 결항이 며칠에 몰려 있다. 결항률 배수는 '{total_rc}편'이 아니라 "
+                  f"'{len(by_date)}일의 사건'으로 읽어야 한다.")
 
     print("  [시정 구간별]")
     stat_header()
