@@ -46,4 +46,14 @@ jobs:
           git config user.email "actions@github.com"
           git add -f data/flights.db
           git commit -m "날씨 백필 (${{ inputs.start_dt }}~${{ inputs.end_dt }})" || echo "변경사항 없음"
-          git push
+          # 이 실행이 도는 사이에 누가 main에 merge하면 그냥 push는 non-fast-forward로 거절돼
+          # 이번 회차 DB가 사라진다. 그래서 push 직전에 최신 main 위로 rebase하고, 실패하면 두 번 더 시도한다.
+          # DB·대시보드 JSON은 Actions만 커밋하고 db-write 그룹으로 한 번에 하나만 돌아서 rebase 충돌은 나지 않는다.
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            echo "::warning::push 실패 ($i/3), 최신 main을 다시 받아 재시도"
+            sleep $((i * 5))
+          done
+          echo "::error::push 3회 실패 — 이번 회차 DB가 저장되지 않았습니다"
+          exit 1
