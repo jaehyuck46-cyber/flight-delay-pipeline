@@ -63,9 +63,17 @@ def init_db():
             rows_fetched  INTEGER,           -- 받아온 편 수
             rows_changed  INTEGER,           -- 상태가 바뀐 편 수
             success       INTEGER,           -- 성공 1 / 실패 0
-            error_message TEXT               -- 실패했으면 이유
+            error_message TEXT,              -- 실패했으면 이유
+            io_type       TEXT               -- 도착 'I' / 출발 'O' (v1.1)
         )
     """)
+
+    # ── collection_log 마이그레이션 (v1.1): 도착/출발 실행을 구분하는 io_type 칸 추가 ──
+    #     옛 행은 전부 도착 수집이라 'I'로 채운다. 이미 칸이 있으면 건너뛴다.
+    cur.execute("PRAGMA table_info(collection_log)")
+    if "io_type" not in [row[1] for row in cur.fetchall()]:
+        cur.execute("ALTER TABLE collection_log ADD COLUMN io_type TEXT")
+        cur.execute("UPDATE collection_log SET io_type = 'I' WHERE io_type IS NULL")
 
     # ── weather 마이그레이션: 옛날 예보 구조 -> 새 ASOS 관측 구조 ──
     #     CREATE TABLE IF NOT EXISTS는 테이블이 '있기만' 하면 그냥 넘어가서,

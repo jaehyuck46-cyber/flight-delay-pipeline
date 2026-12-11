@@ -108,12 +108,12 @@ def build_meta():
 
 def build_health_flights(conn):
     last_ok = conn.execute(
-        "SELECT MAX(collected_at) FROM collection_log WHERE success = 1"
+        "SELECT MAX(collected_at) FROM collection_log WHERE io_type = 'I' AND success = 1"
     ).fetchone()[0]
     last_kst = datetime.fromisoformat(last_ok) if last_ok else None
     cutoff = (now_kst() - timedelta(hours=24)).strftime("%Y-%m-%d %H:%M:%S")
     failures = conn.execute(
-        "SELECT COUNT(*) FROM collection_log WHERE success = 0 AND collected_at >= ?", (cutoff,)
+        "SELECT COUNT(*) FROM collection_log WHERE io_type = 'I' AND success = 0 AND collected_at >= ?", (cutoff,)
     ).fetchone()[0]
     elapsed = elapsed_since(last_kst)
     return {

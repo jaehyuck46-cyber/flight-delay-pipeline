@@ -272,6 +272,7 @@ def main():
     rows = cur.execute("""
         SELECT collected_at, rows_fetched, rows_changed
         FROM collection_log
+        WHERE io_type = 'I'
         ORDER BY id DESC
         LIMIT 5
     """).fetchall()

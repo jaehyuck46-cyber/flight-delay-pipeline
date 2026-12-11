@@ -128,6 +128,7 @@ def brief_collection_log(conn):
                COALESCE(SUM(success), 0)      AS ok,
                COALESCE(SUM(1 - success), 0)  AS fail
         FROM collection_log
+        WHERE io_type = 'I'
     """).fetchone()
     if r["total"] == 0:
         print("  ⚠ 데이터 없음")
@@ -152,11 +153,30 @@ def brief_collection_log(conn):
     # 가장 최근 실패가 마지막 성공보다 뒤라면, 지금 실패가 이어지는 중일 수 있다.
     if r["last_fail"] is not None and (r["last_ok"] is None or r["last_fail"] > r["last_ok"]):
         msg = conn.execute(
-            "SELECT error_message FROM collection_log WHERE success = 0 "
+            "SELECT error_message FROM collection_log WHERE io_type = 'I' AND success = 0 "
             "ORDER BY collected_at DESC LIMIT 1"
         ).fetchone()["error_message"]
         row("마지막 실패 (KST)", r["last_fail"])
         print(f"  ⚠ 최근 실행이 실패했습니다: {msg}")
+
+    # 출발편 수집(v1.1)은 위 도착 수치와 섞지 않고 한 줄로 따로 보여준다.
+    d = conn.execute("""
+        SELECT COUNT(*) AS total, COALESCE(SUM(success), 0) AS ok,
+               MAX(CASE WHEN success = 1 THEN collected_at END) AS last_ok,
+               (SELECT rows_fetched FROM collection_log
+                 WHERE io_type = 'O' AND success = 1 ORDER BY id DESC LIMIT 1) AS last_rows,
+               (SELECT success FROM collection_log
+                 WHERE io_type = 'O' ORDER BY id DESC LIMIT 1) AS last_success
+        FROM collection_log
+        WHERE io_type = 'O'
+    """).fetchone()
+    if d["total"] == 0:
+        row("출발편 수집", "아직 기록 없음")
+    else:
+        row("출발편 수집 (성공/전체)", f"{d['ok']:,}/{d['total']:,}회")
+        row("출발편 마지막 성공 (KST)", f"{d['last_ok'] or '-'} ({d['last_rows'] or 0}편)")
+        if d["last_success"] == 0:
+            print("  ⚠ 출발편 최근 실행이 실패했습니다.")
 
 
 # ── 2. 항공편 ──────────────────────────────────────────────
