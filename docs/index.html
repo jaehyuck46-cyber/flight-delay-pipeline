@@ -265,12 +265,20 @@ function renderTrend(d, trendPast) {
       if (!isNum(avg)) return;
       const { ctx, chartArea, scales } = chart;
       const y = scales.y.getPixelForValue(avg);
+      const text = `평균 ${avg.toFixed(1)}%`;
       ctx.save();
       ctx.font = "12px 'JetBrains Mono', monospace";
+      // 좁은 화면(375px 등)에서는 라벨이 지연율 선과 겹친다 (BACKLOG 6번).
+      // 라벨 뒤에 흰 배경을 깔아 선 위에서도 읽히게 하고, 차트 위로 넘치지 않게 위치를 묶는다.
+      const padX = 4, h = 16;
+      const w = ctx.measureText(text).width + padX * 2;
+      const top = Math.max(chartArea.top, y - 4 - h);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+      ctx.fillRect(chartArea.right - w, top, w, h);
       ctx.fillStyle = "#6B7079";
       ctx.textAlign = "right";
-      ctx.textBaseline = "bottom";
-      ctx.fillText(`평균 ${avg.toFixed(1)}%`, chartArea.right, y - 4);
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, chartArea.right - padX, top + h / 2);
       ctx.restore();
     },
   };

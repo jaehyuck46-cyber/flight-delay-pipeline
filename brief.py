@@ -23,6 +23,11 @@ LOW_VISIBILITY_M = 10000
 # 그래서 m로 보여주거나 비교하기 전에 이 값을 곱한다.
 VIS_UNIT_M = 10
 KST_OFFSET = timedelta(hours=9)
+# collection_log의 airport 칸으로 어느 수집기의 기록인지 가른다.
+#   GMP  = collect.py(항공편) 실행 기록 (성공·실패)
+#   ADSB = track.py(항공기 위치) 실패 기록 (track.py의 LOG_SOURCE와 같은 값)
+FLIGHT_LOG_SOURCE = "GMP"
+TRACK_LOG_SOURCE = "ADSB"
 
 # 유령 행 판별 조건 (flights 테이블 별칭 f 기준, WHERE나 CASE에 그대로 넣어 쓴다).
 # collect.py가 API의 fid를 flight_key로 쓰는데, API가 같은 편에 fid를 새로 매기면
@@ -125,6 +130,7 @@ def brief_collection_log(conn):
     section("수집 로그 (collection_log)")
     # 실패한 실행도 collection_log에 남기 때문에, '마지막 수집'은 성공한 실행만 본다.
     # (실패 행까지 MAX로 잡으면 수집이 멈춰도 경과 시간이 짧게 나와 경고가 안 뜬다)
+    # collection_log에는 위치 수집 실패(airport='ADSB')도 들어가므로 항공편 수집(GMP)만 센다.
     r = conn.execute("""
         SELECT MAX(CASE WHEN success = 1 THEN collected_at END) AS last_ok,
                MAX(CASE WHEN success = 0 THEN collected_at END) AS last_fail,
@@ -132,7 +138,8 @@ def brief_collection_log(conn):
                COALESCE(SUM(success), 0)      AS ok,
                COALESCE(SUM(1 - success), 0)  AS fail
         FROM collection_log
-    """).fetchone()
+        WHERE airport = ?
+    """, (FLIGHT_LOG_SOURCE,)).fetchone()
     if r["total"] == 0:
         print("  ⚠ 데이터 없음")
         return
@@ -156,8 +163,8 @@ def brief_collection_log(conn):
     # 가장 최근 실패가 마지막 성공보다 뒤라면, 지금 실패가 이어지는 중일 수 있다.
     if r["last_fail"] is not None and (r["last_ok"] is None or r["last_fail"] > r["last_ok"]):
         msg = conn.execute(
-            "SELECT error_message FROM collection_log WHERE success = 0 "
-            "ORDER BY collected_at DESC LIMIT 1"
+            "SELECT error_message FROM collection_log WHERE success = 0 AND airport = ? "
+            "ORDER BY collected_at DESC LIMIT 1", (FLIGHT_LOG_SOURCE,)
         ).fetchone()["error_message"]
         row("마지막 실패 (KST)", r["last_fail"])
         print(f"  ⚠ 최근 실행이 실패했습니다: {msg}")
@@ -319,6 +326,20 @@ def brief_tracks(conn):
     row("누적 행수", f"{r['n']:,}행")
     row("고유 기체 수 (icao24)", f"{r['planes']:,}대")
     row("마지막 스냅샷 (KST)", fmt_dt12(r["last_at"]))
+
+    # track.py는 실패하면 collection_log에 airport='ADSB', success=0으로 남긴다.
+    # 마지막 스냅샷보다 뒤에 실패가 있으면 지금 위치 수집이 실패 중일 수 있다.
+    # (captured_at은 YYYYMMDDHHMMSS, collected_at은 YYYY-MM-DD HH:MM:SS라 숫자만 뽑아 비교한다.)
+    f = conn.execute(
+        "SELECT collected_at, error_message FROM collection_log "
+        "WHERE airport = ? AND success = 0 ORDER BY collected_at DESC LIMIT 1",
+        (TRACK_LOG_SOURCE,),
+    ).fetchone()
+    if f is not None:
+        fail_digits = "".join(ch for ch in f["collected_at"] if ch.isdigit())
+        if fail_digits > r["last_at"]:
+            row("마지막 실패 (KST)", f["collected_at"])
+            print(f"  ⚠ 최근 위치 수집이 실패했습니다: {f['error_message']}")
 
 
 def main():
