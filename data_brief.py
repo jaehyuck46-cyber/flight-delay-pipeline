@@ -40,6 +40,7 @@ GHOST_COND = """(
         SELECT 1 FROM flights g
         WHERE g.flight_id = f.flight_id
           AND g.scheduled_dt = f.scheduled_dt
+          AND g.io_type = f.io_type
           AND g.flight_key <> f.flight_key
           AND g.status IS NOT NULL AND g.status <> ''
     )
@@ -74,7 +75,7 @@ def _to_ts(col):
 DELAY_EXPR = f"ROUND((julianday({_to_ts('estimated_dt')}) - julianday({_to_ts('scheduled_dt')})) * 1440)"
 
 # 지연 분석 대상: 실제로 도착했고, 두 시각이 모두 12자리로 온전한 편만.
-BASE_WHERE = ("status = '도착' AND estimated_dt IS NOT NULL "
+BASE_WHERE = ("io_type = 'I' AND status = '도착' AND estimated_dt IS NOT NULL "
               "AND length(scheduled_dt) = 12 AND length(estimated_dt) = 12")
 
 
@@ -241,6 +242,7 @@ def brief_coverage(conn):
     f = conn.execute("""
         SELECT MIN(substr(scheduled_dt,1,8)) AS d0, MAX(substr(scheduled_dt,1,8)) AS d1, COUNT(*) AS n
         FROM flights
+        WHERE io_type = 'I'
     """).fetchone()
     w = conn.execute("""
         SELECT MIN(substr(obs_time,1,8)) AS d0, MAX(substr(obs_time,1,8)) AS d1, COUNT(*) AS n
@@ -250,7 +252,7 @@ def brief_coverage(conn):
     if f["n"] == 0:
         row("flights", "⚠ 데이터 부족")
     else:
-        ghost = conn.execute(f"SELECT COUNT(*) FROM flights f WHERE {GHOST_COND}").fetchone()[0]
+        ghost = conn.execute(f"SELECT COUNT(*) FROM flights f WHERE f.io_type = 'I' AND {GHOST_COND}").fetchone()[0]
         row("flights 기간", f"{fmt_ymd(f['d0'])} ~ {fmt_ymd(f['d1'])}")
         row("flights 행수", f"{f['n']:,}편")
         row("flights 실제 편수 (유령 제외)", f"{f['n'] - ghost:,}편")
@@ -448,7 +450,7 @@ def brief_weather_join(conn):
         WITH base AS (
             SELECT substr(scheduled_dt, 1, 10) AS hh, status
             FROM flights
-            WHERE status IS NOT NULL AND status != '' AND length(scheduled_dt) = 12
+            WHERE io_type = 'I' AND status IS NOT NULL AND status != '' AND length(scheduled_dt) = 12
         )
         SELECT CASE WHEN w.rain > 0 THEN 'rain' ELSE 'dry' END   AS grp,
                COUNT(*)                                          AS n,

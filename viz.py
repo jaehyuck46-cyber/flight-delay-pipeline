@@ -34,7 +34,7 @@ def _load_arrivals():
     rows = cur.execute("""
         SELECT airline, scheduled_dt, estimated_dt
         FROM flights
-        WHERE status = '도착'
+        WHERE io_type = 'I' AND status = '도착'
           AND scheduled_dt IS NOT NULL AND scheduled_dt != ''
           AND estimated_dt IS NOT NULL AND estimated_dt != ''
     """).fetchall()
