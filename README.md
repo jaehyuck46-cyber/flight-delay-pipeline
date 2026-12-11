@@ -50,10 +50,11 @@
 
 여기에 더해, 항공 지연의 큰 원인 중 하나가 날씨라고 보고 **기상 관측 데이터도 함께 수집·결합**해서, 위의 "핵심 발견"처럼 날씨와 지연의 관계를 실제로 검증했다. 더 나아가 **ADS-B 실시간 항공기 위치**까지 30분마다 찍어 쌓아, 추후 지연편의 상공 선회대기(holding) 궤적 분석의 토대도 마련했다.
 
-- **데이터 소스 ①** — 한국공항공사 실시간 항공기 운항정보 조회 API (`data.go.kr` / `B551178/flight-status/arrival`)
+- **데이터 소스 ①** — 한국공항공사 실시간 항공기 운항정보 조회 API (`data.go.kr` / `B551178/flight-status/arrival` 도착, `B551178/flight-status/depart` 출발 — v1.1)
 - **데이터 소스 ②** — 기상청 ASOS 시간자료 조회서비스 (`data.go.kr` / `AsosHourlyInfoService/getWthrDataList`)
 - **데이터 소스 ③** — OpenSky Network ADS-B states API (`opensky-network.org/api/states/all`, OAuth2 인증)
-- **수집 대상** — 김포공항(GMP) 도착편 + 서울(108) 시간별 기상 관측 + 김포 상공 실시간 항공기 위치
+- **수집 대상** — 김포공항(GMP) 도착편·출발편(v1.1) + 서울(108) 시간별 기상 관측 + 김포 상공 실시간 항공기 위치
+- **항공사 매핑** — `airlines.csv`로 한글 항공사 이름에 IATA 코드를 붙여 항공사별 집계를 IATA 기준으로 묶는다 (v1.1)
 - **운영 방식** — GitHub Actions 크론으로 30분마다 무인 실행 → DB를 저장소에 자동 커밋 (**별도 서버 0원**)
 
 > 💡 처음엔 기상청 *단기예보* API를 썼으나, 예보는 "미래 추측값"이라 과거 특정 시각의 실제 날씨를 되짚을 수 없었다. 그래서 **실제 관측값(ASOS)** 으로 전환하고, 항공편이 쌓이기 시작한 8/26부터 과거 날씨를 **백필(backfill)** 해 결합 분석의 토대를 만들었다.
@@ -104,6 +105,7 @@ flowchart LR
 | --- | --- |
 | `flight_key` (PK) | 공항공사 API가 주는 편별 고유번호(fid) |
 | `flight_id` / `airline` | 편명 · 항공사 |
+| `airport` / `io_type` | 공항 · 도착 `I` / 출발 `O` (v1.1). 분석·브리핑 쿼리는 `io_type='I'`(도착편)만 읽는다 |
 | `scheduled_dt` / `estimated_dt` | 계획 시각 · 예상 시각 |
 | `status` | 상태(도착/지연/결항 등) |
 | `collected_at` / `updated_at` | 최초 수집 · 최종 갱신 시각 |
@@ -113,7 +115,7 @@ flowchart LR
 
 **`flight_events`** — 상태 변경 이력 (편당 N행) — *`status` 또는 `estimated_dt` 가 바뀔 때만 append*
 
-**`collection_log`** — 수집 실행 기록 (실행당 1행) — 받아온 편 수 · 변경 편 수 · 성공 여부(실패 시 에러 메시지 포함)
+**`collection_log`** — 수집 실행 기록 (실행·방향당 1행) — 받아온 편 수 · 변경 편 수 · 성공 여부(실패 시 에러 메시지 포함) · `io_type`(v1.1, 도착 `I` / 출발 `O`, 옛 행은 `I`). 수집 로그 집계는 도착 실행만 읽고, 출발 실행은 브리핑에 한 줄로 따로 보여준다.
 
 **`weather`** — 시간별 기상 관측 (관측시각당 1행) — 서울(108) ASOS
 
@@ -136,6 +138,24 @@ flowchart LR
 | `velocity` / `true_track` / `on_ground` | 속도(m/s) · 진행방향(0~360°) · 지상 여부 |
 
 > 백필 불가(과거 소급 불가능) — "지금 이 순간"만 받아져서 30분마다 찍어 쌓아야 궤적이 된다.
+
+### 🛫 v1.1 출발편 수집 규칙
+
+| 항목 | 규칙 |
+| --- | --- |
+| 엔드포인트 | `/depart` (`/departure`는 "서비스 없음" 응답, 12/11 확인) |
+| 필터 | `depAirportCode == GMP`. 출발 API의 도착 공항 칸은 `arrvAirportCode`로 도착 API(`arrAirportCode`)와 철자가 다르다 |
+| 저장 | `flights`에 `io_type='O'`, `airport='GMP'`로 같은 UPSERT·`flight_events` 규칙 적용 |
+| 수집 주기 | 도착편과 같은 `collect.yml` 실행에서 도착 → 출발 순서로 받는다 (주기는 도착편과 같음) |
+| 실패 처리 | 도착·출발을 따로 받아 따로 저장한다. 한쪽이 실패해도 다른 쪽은 저장되고 `collection_log`에 실패가 남으며, 하나라도 실패하면 exit 1 |
+| 코드셰어 | 같은 fid가 운항사 1행 + 판매사 N행으로 온다. fid마다 한 행만 남기고, 운항편 행(`masterflightid`가 비었거나 `flightid`와 같은 행)을 우선한다 |
+| PK | 그대로 fid. 12/11 확인에서 출발 fid 1,742개가 도착 API fid 1,738개, DB fid 21,711개와 하나도 겹치지 않았다 (자연키 재설계는 v2) |
+
+### 🏷️ v1.1 항공사 매핑
+
+- `airlines.csv` (한글 이름 · IATA · 표시 이름)와 `airlines.py`가 항공사별 집계(`data_brief.py` TOP 5, 대시보드 `by_airline`, `analyze.py`, `viz.py`)를 IATA 기준으로 묶는다.
+- 티웨이항공(~9/16)과 트리니티항공(9/11~)은 같은 TW라 '트리니티항공' 하나로 합쳐진다.
+- CSV에 없는 새 이름은 원래 이름 그대로 한 그룹이 되므로 집계에서 빠지지 않는다. 새 항공사가 보이면 CSV에 한 줄 추가한다.
 
 ---
 
@@ -160,8 +180,8 @@ echo "OPENSKY_CLIENT_ID=opensky_아이디" >> .env
 echo "OPENSKY_CLIENT_SECRET=opensky_시크릿" >> .env
 
 # 3. 항공편 수집
-py collect.py --inspect     # API 응답 미리보기 (저장 안 함)
-py collect.py               # 수집 + DB 저장
+py collect.py --inspect     # 도착편 API 응답 미리보기 (저장 안 함)
+py collect.py               # 도착편·출발편 수집 + DB 저장
 
 # 4. 날씨 수집
 py weather.py --inspect                     # 어제 관측 미리보기
@@ -187,7 +207,8 @@ py weather_delay.py         # 날씨 × 지연 결합 분석 · 유의성 검정
 ```
 flight-delay-pipeline/
 ├── db.py                         # DB 연결 · 테이블 5개 스키마 정의
-├── collect.py                    # 항공편 API → GMP 필터 → UPSERT 적재
+├── collect.py                    # 항공편 API(도착·출발) → GMP 필터 → UPSERT 적재
+├── airlines.csv / airlines.py    # 항공사 이름 → IATA 매핑 (v1.1)
 ├── weather.py                    # ASOS API → 관측 수집·백필 → 적재
 ├── track.py                      # OpenSky ADS-B → 김포 상공 위치 수집·적재
 ├── brief.py                      # 파이프라인 상태 브리핑
@@ -211,6 +232,7 @@ flight-delay-pipeline/
 - [x] 항공사·시간대별 지연 패턴에 날씨 축을 교차한 심화 분석 → 시간대 착시가 아님을 보정 계산으로 확인
 - [x] 실시간 항공기 위치(ADS-B, OpenSky) 수집 시작 — `flight_tracks` 적재 중, `scripts/test_tracks.py`로
       과거 특정 편의 궤적(`/tracks/all`) 조회 가능성 검증
+- [x] 김포 출발편 수집 (v1.1, `/depart`, `io_type='O'`) · 항공사 IATA 매핑 (`airlines.csv`)
 - [ ] 지연편의 상공 선회대기(holding) 궤적을 실제로 분석 (위 궤적 조회 결과, 과거 궤적은 점이 성겨서 추가 검토 필요)
 - [ ] 맑은 날만 따로 떼어 시정의 독립 효과 분리 검증 (현재는 비와 겹쳐 있음, `BACKLOG.md` 1번)
 - [ ] `flights.flight_key` PK를 자연키(편명+계획시각+출도착)로 재설계해 "유령 행" 근본 해결 (`BACKLOG.md` 3-b, v2 이관 때)
