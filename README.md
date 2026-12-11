@@ -72,7 +72,7 @@ flowchart LR
     T --> C
     C --> D["brief.py / data_brief.py<br/>파이프라인·지연 브리핑"]
     C --> E["weather_delay.py<br/>날씨×지연 결합 분석·유의성 검정"]
-    G["GitHub Actions<br/>cron */30"] -.실행.-> B
+    G["GitHub Actions<br/>cron 7,37"] -.실행.-> B
     G -.DB 커밋/푸시.-> F[("Git 저장소")]
     C --> F
 ```

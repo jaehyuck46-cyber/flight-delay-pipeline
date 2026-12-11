@@ -2,7 +2,8 @@
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    # 정각·30분은 GitHub 스케줄 부하가 몰려 지연·누락이 잦아서 7·37분으로 비켜 둔다 (UTC 기준, 30분 간격은 그대로).
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 # backfill.yml과 같은 그룹을 걸어서, 두 워크플로가 동시에 DB를 커밋하다
@@ -18,12 +19,12 @@ jobs:
       PYTHONUTF8: "1"
     steps:
       - name: 코드 내려받기
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: main
 
       - name: 파이썬 설치
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
