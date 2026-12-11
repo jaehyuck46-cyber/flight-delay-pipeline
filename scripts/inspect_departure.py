@@ -10,13 +10,14 @@ v1.1 출발편 수집을 붙이기 전에 세 가지를 숫자로 확인한다.
 로그에는 키가 나오지 않게, 출력하는 모든 문자열에서 키를 지운다.
 
 사용법:
-  py scripts/inspect_departure.py                    # 경로 departure, airport=김포
-  py scripts/inspect_departure.py --path departure   # 경로 이름만 바꿔 시험
+  py scripts/inspect_departure.py                    # 경로 depart (공항 필터 2가지 비교)
+  py scripts/inspect_departure.py --path arrival     # 경로 이름만 바꿔 시험
 """
 
 import os
 import sqlite3
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -31,7 +32,13 @@ import collect  # noqa: E402  (도착편 호출은 collect.py와 같은 코드�
 BASE = "https://apis.data.go.kr/B551178/flight-status/"
 KEY = collect.SERVICE_KEY
 SAMPLE_FIELDS = ["fid", "flightid", "airline", "depAirportCode", "arrAirportCode",
-                 "scheduledatetime", "estimateddatetime", "rmkKor", "io", "line"]
+                 "arrvAirportCode", "scheduledatetime", "estimateddatetime", "rmkKor",
+                 "io", "line", "codeshare", "masterflightid"]
+DIST_FIELDS = ("depAirportCode", "arrAirportCode", "arrvAirportCode", "airportCode",
+               "io", "line", "codeshare")
+# 서버 쪽 공항 필터 후보. 첫 번째는 도착 수집과 같은 방식(airport=김포).
+QUERY_VARIANTS = [("airport=김포", f"&airport={collect.GIMPO_ENCODED}"),
+                  ("airport_code=GMP", "&airport_code=GMP")]
 
 
 def safe(text):
@@ -46,21 +53,37 @@ def say(text=""):
     print(safe(text))
 
 
-def fetch_page(path, page):
-    url = (f"{BASE}{path}?serviceKey={KEY}&numOfRows=100&pageNo={page}"
-           f"&airport={collect.GIMPO_ENCODED}")
+def fetch_page(path, page, query):
+    url = f"{BASE}{path}?serviceKey={KEY}&numOfRows=100&pageNo={page}{query}"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    # collect.py와 같은 규칙: 통신 에러(SSL EOF 포함)는 3·6초 쉬고 최대 3번
+    for attempt in range(1, 4):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.status, r.read().decode("utf-8")
+        except urllib.error.HTTPError as e:
+            return e.code, e.read().decode("utf-8", "replace")
+        except (urllib.error.URLError, TimeoutError) as e:
+            say(f"[retry] page {page} attempt {attempt}: {e}")
+            if attempt == 3:
+                raise
+            time.sleep(attempt * 3)
+
+
+def probe_total(path, query):
+    """1페이지만 읽어 totalCount를 본다 (서버 필터가 먹히는지 비교용)."""
+    status, text = fetch_page(path, 1, query)
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return r.status, r.read().decode("utf-8")
-    except urllib.error.HTTPError as e:
-        return e.code, e.read().decode("utf-8", "replace")
+        root = ET.fromstring(text)
+    except ET.ParseError:
+        return status, None, None
+    return status, root.findtext(".//resultCode"), root.findtext(".//totalCount")
 
 
-def fetch_departures(path, max_pages=25):
+def fetch_departures(path, query, max_pages=25):
     items, total = [], None
     for page in range(1, max_pages + 1):
-        status, text = fetch_page(path, page)
+        status, text = fetch_page(path, page, query)
         if page == 1:
             say(f"[dep] HTTP {status}")
         if status != 200:
@@ -102,15 +125,24 @@ def db_arrival_fids():
 
 
 def main():
-    path = "departure"
+    path = "depart"
     if "--path" in sys.argv:
         path = sys.argv[sys.argv.index("--path") + 1]
     if not KEY:
         say("[dep] KAC_SERVICE_KEY가 없어서 호출하지 않음")
         sys.exit(1)
 
-    say(f"[dep] 호출 경로: /{path} (airport=김포)")
-    deps = fetch_departures(path)
+    say(f"[dep] 호출 경로: /{path}")
+    best = None
+    for label, query in QUERY_VARIANTS:
+        status, code, total = probe_total(path, query)
+        say(f"[probe] {label}: HTTP {status}, resultCode={code}, totalCount={total}")
+        if code == "00" and total and (best is None or int(total) < best[2]):
+            best = (label, query, int(total))
+    if best is None:
+        best = (QUERY_VARIANTS[0][0], QUERY_VARIANTS[0][1], None)
+    say(f"[dep] 전체 수집에 쓸 조건: {best[0]}")
+    deps = fetch_departures(path, best[1])
     if deps is None:
         say("[dep] 출발 엔드포인트를 읽지 못함. 위 HTTP 상태·resultCode를 확인")
         sys.exit(1)
@@ -118,7 +150,7 @@ def main():
     fields = sorted({k for d in deps for k in d})
     say(f"[dep] 받은 item {len(deps)}개, 필드 {len(fields)}개: {', '.join(fields)}")
 
-    for name in ("depAirportCode", "arrAirportCode", "io"):
+    for name in DIST_FIELDS:
         if name in fields:
             counts = {}
             for d in deps:
