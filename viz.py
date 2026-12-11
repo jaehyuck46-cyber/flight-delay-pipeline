@@ -9,11 +9,17 @@ viz.py — 저장된 데이터로 정적 차트(HTML) 하나를 만든다.
 """
 
 import json
+import sys
 from pathlib import Path
 from collections import defaultdict
 from datetime import datetime
 
 from db import get_connection
+
+# 로컬 콘솔(cp949)에서 마지막 ✅ 출력 때 UnicodeEncodeError가 나던 문제 (BACKLOG 7번).
+# brief.py·data_brief.py와 같은 방식으로 출력 인코딩을 UTF-8로 맞춘다.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 OUT_DIR = Path(__file__).parent / "docs"
 OUT_PATH = OUT_DIR / "viz.html"
