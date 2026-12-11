@@ -32,8 +32,8 @@ FLIGHTS_STALE_MIN = 24 * 60
 WEATHER_WARN_MIN = 36 * 60
 WEATHER_STALE_MIN = 72 * 60
 
-# summary 등은 data_brief.D15_MIN, weather_effect는 weather_delay.DELAY_THRESHOLD_MIN을 쓴다.
-# meta에는 한 값만 적으므로 둘이 어긋나면 바로 멈춘다.
+# summary 등은 data_brief.D15_MIN, weather_effect는 weather_delay의 DELAY_THRESHOLD_MIN을 쓴다.
+# 둘 다 config.DELAY_THRESHOLD_MIN에서 오지만, meta에는 한 값만 적으므로 어긋나면 바로 멈춘다.
 assert D15_MIN == DELAY_THRESHOLD_MIN, "data_brief.D15_MIN과 weather_delay.DELAY_THRESHOLD_MIN이 다릅니다"
 
 if hasattr(sys.stdout, "reconfigure"):

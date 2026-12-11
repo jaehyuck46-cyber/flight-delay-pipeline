@@ -13,6 +13,7 @@ from pathlib import Path
 from collections import defaultdict
 from datetime import datetime
 
+from config import DELAY_THRESHOLD_MIN
 from db import get_connection
 
 OUT_DIR = Path(__file__).parent / "docs"
@@ -53,7 +54,7 @@ def delay_by_airline(rows, min_flights=20):
         delay = (est - sched).total_seconds() / 60
         s = stats[r["airline"] or "(없음)"]
         s[0] += 1
-        if delay >= 15:
+        if delay >= DELAY_THRESHOLD_MIN:
             s[1] += 1
 
     out = [(name, cnt, d15) for name, (cnt, d15) in stats.items() if cnt >= min_flights]
@@ -74,7 +75,7 @@ def delay_by_hour(rows):
         delay = (est - sched).total_seconds() / 60
         s = stats[sched.hour]
         s[0] += 1
-        if delay >= 15:
+        if delay >= DELAY_THRESHOLD_MIN:
             s[1] += 1
 
     hours = sorted(stats)

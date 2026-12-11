@@ -15,12 +15,14 @@ import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from config import DELAY_THRESHOLD_MIN
+
 DB_PATH = Path(__file__).parent / "data" / "flights.db"
 MIN_AIRLINE_SAMPLE = 30   # 항공사별 지연율은 이 편수 이상인 항공사만 (표본이 적으면 비율이 튐)
 OUTLIER_MIN = 120         # 이 분 이상 지연이면 이상치
 OUTLIER_DAYS = 7
 WEATHER_STN = "108"       # 서울 ASOS (김포 대체 지점)
-D15_MIN = 15              # D15 지연율: 15분 '이상'(≥15분) 지연 비율 (항공 업계 정시성 기준과 같게)
+D15_MIN = DELAY_THRESHOLD_MIN  # D15 지연율 기준(≥15분). 값은 config.py 한곳에서 정한다
 KST_OFFSET = timedelta(hours=9)
 
 # 비 효과의 기본 수치는 이 날짜(YYYYMMDD)를 뺀 값이다. 포함한 값은 '참고'로 한 줄 더 보여준다.

@@ -18,6 +18,8 @@ import unicodedata
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from config import DELAY_THRESHOLD_MIN
+
 # 결과를 파일로 저장하거나 다른 프로그램으로 넘길 때, 윈도우 기본 인코딩(cp949)은
 # ⚠ 같은 기호를 못 찍고 에러가 난다. 그래서 출력 인코딩을 UTF-8로 고정한다.
 if hasattr(sys.stdout, "reconfigure"):
@@ -26,8 +28,7 @@ if hasattr(sys.stdout, "reconfigure"):
 # DB 파일 경로: 이 프로젝트 폴더 안의 data/flights.db (db.py와 동일한 위치)
 DB_PATH = Path(__file__).parent / "data" / "flights.db"
 
-# '지연편' 판정 기준 (분) — 이 값을 초과하면 지연으로 본다
-DELAY_THRESHOLD_MIN = 15
+# '지연편' 판정 기준(분)은 config.py의 DELAY_THRESHOLD_MIN을 쓴다 (≥15분이면 지연).
 
 # 기상청 ASOS의 시정(vs) 값은 m가 아니라 '10m 단위'로 온다.
 # 예: DB에 2557이 있으면 실제 시정은 2557 × 10 = 25,570m (약 25.6km).
