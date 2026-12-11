@@ -18,6 +18,8 @@ import unicodedata
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from config import DELAY_THRESHOLD_MIN
+
 # 결과를 파일로 저장하거나 다른 프로그램으로 넘길 때, 윈도우 기본 인코딩(cp949)은
 # ⚠ 같은 기호를 못 찍고 에러가 난다. 그래서 출력 인코딩을 UTF-8로 고정한다.
 if hasattr(sys.stdout, "reconfigure"):
@@ -26,8 +28,7 @@ if hasattr(sys.stdout, "reconfigure"):
 # DB 파일 경로: 이 프로젝트 폴더 안의 data/flights.db (db.py와 동일한 위치)
 DB_PATH = Path(__file__).parent / "data" / "flights.db"
 
-# '지연편' 판정 기준 (분) — 이 값을 초과하면 지연으로 본다
-DELAY_THRESHOLD_MIN = 15
+# '지연편' 판정 기준(분)은 config.py의 DELAY_THRESHOLD_MIN을 쓴다 (≥15분이면 지연).
 
 # 기상청 ASOS의 시정(vs) 값은 m가 아니라 '10m 단위'로 온다.
 # 예: DB에 2557이 있으면 실제 시정은 2557 × 10 = 25,570m (약 25.6km).
@@ -188,12 +189,12 @@ def fmt_range_km(low, high):
 
 
 def summarize(rows):
-    """편수 / 평균 지연(분) / 15분초과 지연율(%)을 계산한다."""
+    """편수 / 평균 지연(분) / 15분 이상 지연율(%)을 계산한다."""
     n = len(rows)
     if n == 0:
         return {"count": 0, "avg_delay": None, "delay_rate": None}
     avg_delay = sum(r["delay_min"] for r in rows) / n
-    delayed = sum(1 for r in rows if r["delay_min"] > DELAY_THRESHOLD_MIN)
+    delayed = sum(1 for r in rows if r["delay_min"] >= DELAY_THRESHOLD_MIN)
     delay_rate = delayed / n * 100
     return {"count": n, "avg_delay": avg_delay, "delay_rate": delay_rate}
 
@@ -219,7 +220,7 @@ def print_stat_row(label, stats, min_sample=None):
     line = (
         f"  {name} : {stats['count']:>5}건   "
         f"평균지연 {stats['avg_delay']:>6.1f}분   "
-        f"지연율(15분초과) {stats['delay_rate']:>5.1f}%"
+        f"지연율(15분 이상) {stats['delay_rate']:>5.1f}%"
     )
     if min_sample is not None and stats["count"] < min_sample:
         line += "   ⚠ 표본 부족"
@@ -366,8 +367,8 @@ def print_test_row(label, group_a, group_b):
         print(f"  {name} : 한쪽 그룹이 비어 있어 검정 불가")
         return
 
-    a_yes = sum(1 for r in group_a if r["delay_min"] > DELAY_THRESHOLD_MIN)
-    b_yes = sum(1 for r in group_b if r["delay_min"] > DELAY_THRESHOLD_MIN)
+    a_yes = sum(1 for r in group_a if r["delay_min"] >= DELAY_THRESHOLD_MIN)
+    b_yes = sum(1 for r in group_b if r["delay_min"] >= DELAY_THRESHOLD_MIN)
     p_chi = chi2_2x2_pvalue(a_yes, len(group_a) - a_yes, b_yes, len(group_b) - b_yes)
     _, p_t = welch_t_pvalue([r["delay_min"] for r in group_a],
                             [r["delay_min"] for r in group_b])
@@ -431,6 +432,18 @@ def main():
     print_test_row("비 온 날 vs 맑은 날", rainy, clear)
     low_vis, high_vis = split_by(matched, "visibility", lambda v: v * VIS_UNIT_M < 10000)
     print_test_row("시정 <10km vs ≥10km", low_vis, high_vis)
+    # 교란 통제 (BACKLOG 1번): 시정 <10km 편의 상당수가 비 온 시간대라, 위 시정 효과에
+    # 비 효과가 섞였을 수 있다. 비가 안 온 시간대(rain = 0)만 놓고 시정을 다시 비교한다.
+    # rain 값이 없는 편은 '비 안 옴'으로 단정할 수 없어서 뺀다.
+    dry = [r for r in matched if r["rain"] is not None and r["rain"] <= 0]
+    dry_low_vis, dry_high_vis = split_by(dry, "visibility", lambda v: v * VIS_UNIT_M < 10000)
+    print_test_row("맑은 날 시정 10km 기준", dry_low_vis, dry_high_vis)
+    low_known = [r for r in low_vis if r["rain"] is not None]
+    print_stat_row("  맑은 날 <10km", summarize(dry_low_vis), min_sample=MIN_SAMPLE)
+    print_stat_row("  맑은 날 ≥10km", summarize(dry_high_vis), min_sample=MIN_SAMPLE)
+    if low_known:
+        rainy_share = 100.0 * sum(1 for r in low_known if r["rain"] > 0) / len(low_known)
+        print(f"    (시정 <10km {len(low_known):,}편 중 비 온 시간대 {rainy_share:.0f}%)")
     print_test_row("강풍 vs 약풍", strong_wind, weak_wind)
     print("  ※ 같은 날·같은 비행기 편끼리는 서로 영향을 주므로(연결편 지연),")
     print("    실제 p-값은 위 숫자보다 조금 덜 확실하다고 보는 게 안전하다.")

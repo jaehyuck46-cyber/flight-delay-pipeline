@@ -12,6 +12,7 @@ GitHub Actions가 30분마다 항공편·날씨·항공기 위치를 수집해 `
 
 | 파일 | 역할 |
 |---|---|
+| `config.py` | 여러 스크립트가 같이 쓰는 분석 기준값 (`DELAY_THRESHOLD_MIN` = 15분) |
 | `db.py` | SQLite 연결, 테이블 5개(`flights`/`flight_events`/`collection_log`/`weather`/`flight_tracks`) 생성 |
 | `collect.py` | 공항공사 API → 김포 도착편 수집 (`flights`, `flight_events`, `collection_log`) |
 | `weather.py` | 기상청 ASOS 시간자료 API → 서울(108) 관측 수집 (`weather`). `--backfill 시작일 끝일`로 과거 채우기 가능 |
@@ -40,17 +41,17 @@ GitHub Actions가 30분마다 항공편·날씨·항공기 위치를 수집해 `
 
 ## 수집 스크립트의 재시도 로직
 
-`collect.py`·`weather.py`는 같은 패턴을 쓴다: 최대 3회 시도, 실패 시 `attempt * 3`초(3초→6초) 대기,
+`collect.py`·`weather.py`·`track.py`는 같은 패턴을 쓴다: 최대 3회 시도, 실패 시 `attempt * 3`초(3초→6초) 대기,
 `except (urllib.error.URLError, TimeoutError)`로 잡는다. `URLError`는 '연결' 단계 실패만 잡고,
 응답을 '읽다가' 나는 타임아웃은 `TimeoutError`(`socket.timeout`과 같은 클래스)로 따로 나기 때문에 둘 다 잡아야 한다.
+(`track.py`는 `HTTPError`를 먼저 잡아 429 등 상태 코드를 출력한다. `HTTPError`는 `URLError`의 자식이다.)
 
-- **`track.py`는 아직 `TimeoutError`를 재시도 대상에 넣지 않았다** (`except urllib.error.HTTPError`,
-  `except urllib.error.URLError`만 처리). 읽기 타임아웃이 나면 재시도 없이 바로 실패한다. 고칠 때는
-  `collect.py`/`weather.py`와 같은 패턴(`except (urllib.error.URLError, TimeoutError)`)으로 맞춘다.
-- **`collect.py`는 실패를 `collection_log`에 남긴다.** 받아오기 단계가 재시도 3회 끝에도 실패하면
+- **`collect.py`·`track.py`는 실패를 `collection_log`에 남긴다.** 받아오기 단계가 재시도 3회 끝에도 실패하면
   `log_failure()`가 `success=0`과 에러 메시지를 넣고 `sys.exit(1)`로 끝나서 Actions 단계도 빨간불로 남는다.
-  `weather.py`/`track.py`는 이 방식이 없다 — 날씨는 매번 어제치를 다시 받아 중복은 무시하므로 자동 복구되고,
-  위치는 실시간 전용이라 실패해도 데이터 유실이 복구되지 않는다(경고만 필요하면 `brief.py`에 추가하는 방향).
+  `collection_log.airport` 칸으로 출처를 가른다: `GMP` = `collect.py`(항공편, 성공·실패 모두), `ADSB` = `track.py`(실패만).
+  `brief.py`·`export_dashboard.py`의 수집 상태 집계는 `airport = 'GMP'`(`FLIGHT_LOG_SOURCE`)만 보고,
+  `brief.py`의 항공기 위치 섹션은 마지막 스냅샷 뒤에 `ADSB` 실패가 있으면 경고한다.
+- **`weather.py`는 이 방식이 없다** — 날씨는 매번 어제치를 다시 받아 중복은 무시하므로 자동 복구된다.
 
 ## 시각·단위 관례
 
@@ -60,8 +61,12 @@ GitHub Actions가 30분마다 항공편·날씨·항공기 위치를 수집해 `
   Python 3.12+ 경고 대상) 기준에 `KST_OFFSET = timedelta(hours=9)`를 더하거나 빼서 맞춘다.
 - **ASOS 시정(`weather.visibility`)은 m가 아니라 10m 단위다.** DB 값 2557 = 실제 25,570m. `VIS_UNIT_M = 10`을
   곱해야 한다 (`brief.py`/`data_brief.py`/`weather_delay.py`에 각각 상수로 있다).
-- **지연 기준이 파일마다 다르다.** `data_brief.py`는 "0분 초과"와 "D15(15분 초과)" 둘 다 보여주고,
-  `weather_delay.py`는 15분 초과만 쓴다. 두 기준이 섞인 글은 숫자가 맞지 않을 수 있으니 어느 기준인지 먼저 확인한다.
+- **D15는 '15분 이상'(≥15분)으로 통일한다.** 기준값은 `config.py`의 `DELAY_THRESHOLD_MIN` 하나뿐이고,
+  `data_brief.py`(`D15_MIN` 별칭)·`weather_delay.py`·`export_dashboard.py`·`analyze.py`·`viz.py` 모두 이 값을 가져와 `>=`로 비교한다.
+  기준을 바꿀 때는 `config.py`만 고친다.
+  `data_brief.py`는 여기에 "0분 초과" 지연율도 함께 보여주니, 두 기준이 섞인 글은 어느 기준인지 먼저 확인한다.
+  (README·BACKLOG의 옛 수치는 '15분 초과' 기준으로 계산된 값이다.)
+- **브리핑 출력 시각은 KST로 통일한다.** `brief.py`/`data_brief.py`의 머리글·'오늘'·이상치 기준일은 `kstnow()`를 쓴다.
 
 ## 알려진 데이터 품질 이슈 (BACKLOG.md 3번)
 
