@@ -26,7 +26,7 @@ OUT_PATH = Path(__file__).parent / "docs" / "data" / "dashboard.json"
 SCHEMA_VERSION = 1
 TREND_DAYS = 30
 
-FLIGHTS_WARN_MIN = 6 * 60
+FLIGHTS_WARN_MIN = 12 * 60  # brief.py STALE_HOURS와 같은 기준
 FLIGHTS_STALE_MIN = 24 * 60
 # ASOS는 D-1 자료까지만 올라오므로 날씨는 기준을 넉넉하게 잡는다.
 WEATHER_WARN_MIN = 36 * 60

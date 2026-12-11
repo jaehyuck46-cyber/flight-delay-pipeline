@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 DB_PATH = Path(__file__).parent / "data" / "flights.db"
-STALE_HOURS = 5           # 마지막 수집이 이 시간 이상 지났으면 경고
+STALE_HOURS = 12          # 마지막 수집이 이 시간 이상 지났으면 경고 (실제 수집 간격 중앙값 5~9시간 반영)
 # 시정이 이 값(m) 미만이면 경고.
 # weather_delay.py 분석 결과 10km 미만에서만 지연율 상승(17.7% vs 10~12%)이라 이 기준 사용
 LOW_VISIBILITY_M = 10000
