@@ -29,7 +29,7 @@ GitHub Actions가 30분마다 항공편·날씨·항공기 위치를 수집해 `
 
 - **같은 concurrency 그룹(`db-write`), `cancel-in-progress: false`.** `collect.yml`과 `backfill.yml`이
   동시에 `data/flights.db`를 커밋하다 충돌하지 않도록, 먼저 시작한 쪽이 끝날 때까지 뒤는 대기열에서 기다린다.
-- **`actions/checkout@v4`에 `with: ref: main`을 명시한다.** 이게 없으면 체크아웃이 '대기열에 들어간 시점'의
+- **`actions/checkout@v6`에 `with: ref: main`을 명시한다.** 이게 없으면 체크아웃이 '대기열에 들어간 시점'의
   커밋을 받아서, 앞 실행이 푸시한 뒤에 시작해도 옛 커밋 위에서 작업하다 `git push`가 `rejected (fetch first)`로
   실패한다. `ref: main`을 넣으면 실행이 **시작하는 시점**의 최신 `main`을 받아 이 문제가 사라진다.
 - **수집 단계마다 `if: always()`.** `collect.py`/`weather.py`/`track.py`는 서로 독립이라, 하나가 실패해도
