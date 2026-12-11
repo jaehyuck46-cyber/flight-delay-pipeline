@@ -1,6 +1,9 @@
 """
 collect.py - Gimpo airport flight collector
-Fetches Korea Airports Corp real-time arrivals API, keeps Gimpo(GMP) only, saves to DB.
+Fetches Korea Airports Corp real-time arrival + departure APIs, keeps Gimpo(GMP) only, saves to DB.
+  도착편: /arrival, arrAirportCode == GMP  -> io_type 'I'
+  출발편: /depart,  depAirportCode == GMP  -> io_type 'O' (v1.1)
+  도착·출발은 따로 받아 따로 저장한다. 한쪽이 실패해도 다른 쪽은 저장된다.
 Usage:
   py collect.py --inspect   # print Gimpo flights (no save)
   py collect.py             # collect Gimpo flights -> save to DB
@@ -22,7 +25,9 @@ try:
 except ImportError:
     pass
 
-BASE_URL = "https://apis.data.go.kr/B551178/flight-status/arrival"
+API_ROOT = "https://apis.data.go.kr/B551178/flight-status/"
+BASE_URL = API_ROOT + "arrival"
+DEPART_URL = API_ROOT + "depart"     # 'departure'가 아니라 'depart' (0단계에서 확인)
 SERVICE_KEY = (os.getenv("KAC_SERVICE_KEY") or "").strip()
 KST = timezone(timedelta(hours=9))
 TARGET_AIRPORT = "GMP"
@@ -34,6 +39,14 @@ def now_kst():
 
 
 def fetch_all_arrivals(max_pages=25):
+    return fetch_all(BASE_URL, "arrivals", max_pages)
+
+
+def fetch_all_departures(max_pages=25):
+    return fetch_all(DEPART_URL, "departures", max_pages)
+
+
+def fetch_all(base_url, label, max_pages=25):
     if not SERVICE_KEY:
         raise RuntimeError("KAC_SERVICE_KEY is missing")
 
@@ -42,7 +55,7 @@ def fetch_all_arrivals(max_pages=25):
 
     for page in range(1, max_pages + 1):
         url = (
-            f"{BASE_URL}?serviceKey={SERVICE_KEY}"
+            f"{base_url}?serviceKey={SERVICE_KEY}"
             f"&numOfRows=100&pageNo={page}&airport={GIMPO_ENCODED}"
         )
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -81,23 +94,45 @@ def fetch_all_arrivals(max_pages=25):
                 "flightid":  item.findtext("flightid"),
                 "airline":   item.findtext("airline"),
                 "dep_code":  item.findtext("depAirportCode"),
-                "arr_code":  item.findtext("arrAirportCode"),
+                # 도착 API는 arrAirportCode, 출발 API는 arrvAirportCode (철자가 다름)
+                "arr_code":  item.findtext("arrAirportCode") or item.findtext("arrvAirportCode"),
                 "scheduled": item.findtext("scheduledatetime"),
                 "estimated": item.findtext("estimateddatetime"),
                 "status":    item.findtext("rmkKor"),
                 "io":        item.findtext("io"),
                 "line":      item.findtext("line"),
+                "codeshare": item.findtext("codeshare"),
+                "master":    item.findtext("masterflightid"),
             })
 
         if len(flights) >= total_count:
             break
 
-    print("[collect] fetched " + str(len(flights)) + " flights (total=" + str(total_count) + ")")
+    print("[collect] " + label + ": fetched " + str(len(flights)) + " rows (total=" + str(total_count) + ")")
     return flights
+
+
+def dedup_codeshare(flights):
+    """같은 fid가 코드셰어로 여러 행(운항사 1 + 판매사 N) 오면 한 행만 남긴다.
+
+    운항편 행(masterflightid가 비었거나 flightid와 같은 행)을 우선한다.
+    0단계 확인(12/11): 출발 1,999행 중 고유 fid 1,742개, codeshare=Y 458행.
+    """
+    picked = {}
+    for f in flights:
+        key = f["fid"]
+        is_operating = not f.get("master") or f.get("master") == f["flightid"]
+        if key not in picked or (is_operating and not picked[key][1]):
+            picked[key] = (f, is_operating)
+    return [f for f, _ in picked.values()]
 
 
 def filter_gimpo(flights):
     return [f for f in flights if f["arr_code"] == TARGET_AIRPORT]
+
+
+def filter_gimpo_departures(flights):
+    return [f for f in flights if f["dep_code"] == TARGET_AIRPORT]
 
 
 def inspect():
@@ -110,7 +145,11 @@ def inspect():
               "  est " + str(f["estimated"]) + "  [" + str(f["status"]) + "]")
 
 
-def save(flights):
+def save(flights, io_type="I"):
+    """flights를 저장하고 collection_log에 1행 남긴다.
+
+    io_type 'I'(도착)이면 airport 칸에 도착 공항 코드, 'O'(출발)이면 GMP를 넣는다.
+    """
     conn = get_connection()
     cur = conn.cursor()
     now = now_kst()
@@ -130,7 +169,8 @@ def save(flights):
                 estimated_dt=excluded.estimated_dt,
                 status=excluded.status,
                 updated_at=excluded.updated_at
-        """, (key, f["flightid"], f["airline"], f["arr_code"], f["io"],
+        """, (key, f["flightid"], f["airline"],
+              f["arr_code"] if io_type == "I" else TARGET_AIRPORT, io_type,
               f["scheduled"], f["estimated"], f["status"], now, now))
 
         if row is None or row["status"] != f["status"] or row["estimated_dt"] != f["estimated"]:
@@ -142,16 +182,17 @@ def save(flights):
 
     cur.execute("""
         INSERT INTO collection_log
-            (collected_at, airport, rows_fetched, rows_changed, success, error_message)
-        VALUES (?,?,?,?,?,?)
-    """, (now, TARGET_AIRPORT, len(flights), changed, 1, None))
+            (collected_at, airport, rows_fetched, rows_changed, success, error_message, io_type)
+        VALUES (?,?,?,?,?,?,?)
+    """, (now, TARGET_AIRPORT, len(flights), changed, 1, None, io_type))
 
     conn.commit()
     conn.close()
-    print("[save] done: Gimpo " + str(len(flights)) + " (changed " + str(changed) + ") @ " + now)
+    kind = "arrivals" if io_type == "I" else "departures"
+    print("[save] done: Gimpo " + kind + " " + str(len(flights)) + " (changed " + str(changed) + ") @ " + now)
 
 
-def log_failure(error):
+def log_failure(error, io_type="I"):
     """수집이 실패했을 때 collection_log에 success=0과 에러 내용을 남긴다.
 
     실패를 기록하지 않으면 Actions가 빨간불이어도 DB에는 아무 흔적이 없어서,
@@ -161,24 +202,37 @@ def log_failure(error):
     conn = get_connection()
     conn.execute("""
         INSERT INTO collection_log
-            (collected_at, airport, rows_fetched, rows_changed, success, error_message)
-        VALUES (?,?,?,?,?,?)
-    """, (now_kst(), TARGET_AIRPORT, None, None, 0, f"{type(error).__name__}: {error}"))
+            (collected_at, airport, rows_fetched, rows_changed, success, error_message, io_type)
+        VALUES (?,?,?,?,?,?,?)
+    """, (now_kst(), TARGET_AIRPORT, None, None, 0, f"{type(error).__name__}: {error}", io_type))
     conn.commit()
     conn.close()
 
 
-def collect():
-    init_db()
+def collect_one(io_type):
+    """한 방향(도착 'I' / 출발 'O')을 받아 저장한다. 성공하면 True."""
     try:
-        gmp = filter_gimpo(fetch_all_arrivals())
+        if io_type == "I":
+            gmp = filter_gimpo(fetch_all_arrivals())
+        else:
+            gmp = dedup_codeshare(filter_gimpo_departures(fetch_all_departures()))
     except Exception as e:
         # 재시도 3번 실패, API 에러 코드, 키 누락 등 '받아오기' 단계의 모든 실패.
-        # 실패를 기록한 뒤 exit 1로 끝내야 Actions 단계도 빨간불로 남는다.
-        log_failure(e)
-        print("[collect] failed: " + type(e).__name__ + ": " + str(e))
+        log_failure(e, io_type)
+        print("[collect] " + io_type + " failed: " + type(e).__name__ + ": " + str(e))
+        return False
+    save(gmp, io_type)
+    return True
+
+
+def collect():
+    init_db()
+    # 도착을 먼저, 출발을 나중에. 서로 독립이라 한쪽이 실패해도 다른 쪽은 저장된다.
+    ok_arr = collect_one("I")
+    ok_dep = collect_one("O")
+    # 하나라도 실패하면 exit 1로 끝내야 Actions 단계도 빨간불로 남는다.
+    if not (ok_arr and ok_dep):
         sys.exit(1)
-    save(gmp)
 
 
 if __name__ == "__main__":

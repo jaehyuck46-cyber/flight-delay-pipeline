@@ -8,7 +8,9 @@ analyze.py — 저장된 데이터 확인/요약 파일
 from collections import defaultdict
 from datetime import datetime
 
-from db import get_connection
+from airlines import airline_label
+from config import DELAY_THRESHOLD_MIN
+from db import get_connection, log_arrival_cond
 
 
 def _parse_dt(text):
@@ -61,7 +63,7 @@ def analyze_overall_delay():
     rows = cur.execute("""
         SELECT scheduled_dt, estimated_dt
         FROM flights
-        WHERE status = '도착'
+        WHERE io_type = 'I' AND status = '도착'
           AND scheduled_dt IS NOT NULL AND scheduled_dt != ''
           AND estimated_dt IS NOT NULL AND estimated_dt != ''
     """).fetchall()
@@ -77,7 +79,7 @@ def analyze_overall_delay():
             continue
         delay_min = (est - sched).total_seconds() / 60
         total += 1
-        if delay_min >= 15:
+        if delay_min >= DELAY_THRESHOLD_MIN:
             delayed_15 += 1
         if delay_min > 0:
             delayed_0 += 1
@@ -87,7 +89,7 @@ def analyze_overall_delay():
         print("  분석 대상 없음 (도착편 데이터 부족)")
         return
     print(f"  대상 {total}건 중")
-    print(f"  15분 이상 지연: {delayed_15}건 ({delayed_15 / total * 100:.1f}%)")
+    print(f"  {DELAY_THRESHOLD_MIN}분 이상 지연: {delayed_15}건 ({delayed_15 / total * 100:.1f}%)")
     print(f"  0분 초과 지연 : {delayed_0}건 ({delayed_0 / total * 100:.1f}%)")
 
 
@@ -99,7 +101,7 @@ def analyze_delay_by_airline():
     rows = cur.execute("""
         SELECT airline, scheduled_dt, estimated_dt
         FROM flights
-        WHERE status = '도착'
+        WHERE io_type = 'I' AND status = '도착'
           AND scheduled_dt IS NOT NULL AND scheduled_dt != ''
           AND estimated_dt IS NOT NULL AND estimated_dt != ''
     """).fetchall()
@@ -113,9 +115,9 @@ def analyze_delay_by_airline():
         if sched is None or est is None:
             continue
         delay_min = (est - sched).total_seconds() / 60
-        s = stats[r["airline"] or "(없음)"]
+        s = stats[airline_label(r["airline"])]   # IATA 기준 (airlines.csv)
         s[0] += 1
-        if delay_min >= 15:
+        if delay_min >= DELAY_THRESHOLD_MIN:
             s[1] += 1
         if delay_min > 0:
             s[2] += 1
@@ -141,7 +143,7 @@ def analyze_delay_by_hour():
     rows = cur.execute("""
         SELECT scheduled_dt, estimated_dt
         FROM flights
-        WHERE status = '도착'
+        WHERE io_type = 'I' AND status = '도착'
           AND scheduled_dt IS NOT NULL AND scheduled_dt != ''
           AND estimated_dt IS NOT NULL AND estimated_dt != ''
     """).fetchall()
@@ -157,7 +159,7 @@ def analyze_delay_by_hour():
         delay_min = (est - sched).total_seconds() / 60
         s = stats[sched.hour]
         s[0] += 1
-        if delay_min >= 15:
+        if delay_min >= DELAY_THRESHOLD_MIN:
             s[1] += 1
 
     print("\n── 시간대별 15분 지연율 ──")
@@ -174,7 +176,7 @@ def main():
     cur = conn.cursor()
 
     # 1) 전체 저장 건수
-    total = cur.execute("SELECT COUNT(*) FROM flights").fetchone()[0]
+    total = cur.execute("SELECT COUNT(*) FROM flights WHERE io_type = 'I'").fetchone()[0]
     print(f"📊 저장된 김포 도착편: 총 {total}건\n")
 
     # 2) 상태별 분포 (도착/지연/결항 등)
@@ -182,6 +184,7 @@ def main():
     rows = cur.execute("""
         SELECT status, COUNT(*) AS cnt
         FROM flights
+        WHERE io_type = 'I'
         GROUP BY status
         ORDER BY cnt DESC
     """).fetchall()
@@ -193,6 +196,7 @@ def main():
     rows = cur.execute("""
         SELECT airline, COUNT(*) AS cnt
         FROM flights
+        WHERE io_type = 'I'
         GROUP BY airline
         ORDER BY cnt DESC
         LIMIT 10
@@ -201,14 +205,18 @@ def main():
         print(f"  {r['airline']} : {r['cnt']}건")
 
     # 4) 상태변경 이력 건수
-    events = cur.execute("SELECT COUNT(*) FROM flight_events").fetchone()[0]
+    events = cur.execute("""
+        SELECT COUNT(*) FROM flight_events
+        WHERE flight_key IN (SELECT flight_key FROM flights WHERE io_type = 'I')
+    """).fetchone()[0]
     print(f"\n📝 상태변경 이력: {events}건")
 
     # 5) 최근 수집 로그 5건
     print("\n── 최근 수집 기록 ──")
-    rows = cur.execute("""
+    rows = cur.execute(f"""
         SELECT collected_at, rows_fetched, rows_changed
         FROM collection_log
+        WHERE {log_arrival_cond(conn)}
         ORDER BY id DESC
         LIMIT 5
     """).fetchall()
