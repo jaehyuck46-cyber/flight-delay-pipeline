@@ -9,7 +9,7 @@ from collections import defaultdict
 from datetime import datetime
 
 from config import DELAY_THRESHOLD_MIN
-from db import get_connection
+from db import get_connection, log_arrival_cond
 
 
 def _parse_dt(text):
@@ -270,9 +270,10 @@ def main():
 
     # 5) 최근 수집 로그 5건
     print("\n── 최근 수집 기록 ──")
-    rows = cur.execute("""
+    rows = cur.execute(f"""
         SELECT collected_at, rows_fetched, rows_changed
         FROM collection_log
+        WHERE {log_arrival_cond(conn)}
         ORDER BY id DESC
         LIMIT 5
     """).fetchall()

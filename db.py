@@ -22,6 +22,16 @@ def get_connection():
     return conn
 
 
+def log_arrival_cond(conn):
+    """collection_log에서 '도착 수집 실행'만 고르는 WHERE 조건.
+
+    v1.1부터 collection_log에 io_type 칸이 생긴다(collect.py가 init_db에서 추가).
+    아직 수집을 한 번도 안 돌린 옛 DB에는 칸이 없고 전부 도착 실행이라 '1=1'을 돌려준다.
+    """
+    cols = [r[1] for r in conn.execute("PRAGMA table_info(collection_log)")]
+    return "io_type = 'I'" if "io_type" in cols else "1=1"
+
+
 def init_db():
     """테이블 5개를 만든다. 이미 있으면 그냥 넘어감."""
     conn = get_connection()
@@ -63,9 +73,17 @@ def init_db():
             rows_fetched  INTEGER,           -- 받아온 편 수
             rows_changed  INTEGER,           -- 상태가 바뀐 편 수
             success       INTEGER,           -- 성공 1 / 실패 0
-            error_message TEXT               -- 실패했으면 이유
+            error_message TEXT,              -- 실패했으면 이유
+            io_type       TEXT               -- 도착 'I' / 출발 'O' (v1.1)
         )
     """)
+
+    # ── collection_log 마이그레이션 (v1.1): 도착/출발 실행을 구분하는 io_type 칸 추가 ──
+    #     옛 행은 전부 도착 수집이라 'I'로 채운다. 이미 칸이 있으면 건너뛴다.
+    cur.execute("PRAGMA table_info(collection_log)")
+    if "io_type" not in [row[1] for row in cur.fetchall()]:
+        cur.execute("ALTER TABLE collection_log ADD COLUMN io_type TEXT")
+        cur.execute("UPDATE collection_log SET io_type = 'I' WHERE io_type IS NULL")
 
     # ── weather 마이그레이션: 옛날 예보 구조 -> 새 ASOS 관측 구조 ──
     #     CREATE TABLE IF NOT EXISTS는 테이블이 '있기만' 하면 그냥 넘어가서,
