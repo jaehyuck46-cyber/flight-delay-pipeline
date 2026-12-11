@@ -432,6 +432,18 @@ def main():
     print_test_row("비 온 날 vs 맑은 날", rainy, clear)
     low_vis, high_vis = split_by(matched, "visibility", lambda v: v * VIS_UNIT_M < 10000)
     print_test_row("시정 <10km vs ≥10km", low_vis, high_vis)
+    # 교란 통제 (BACKLOG 1번): 시정 <10km 편의 상당수가 비 온 시간대라, 위 시정 효과에
+    # 비 효과가 섞였을 수 있다. 비가 안 온 시간대(rain = 0)만 놓고 시정을 다시 비교한다.
+    # rain 값이 없는 편은 '비 안 옴'으로 단정할 수 없어서 뺀다.
+    dry = [r for r in matched if r["rain"] is not None and r["rain"] <= 0]
+    dry_low_vis, dry_high_vis = split_by(dry, "visibility", lambda v: v * VIS_UNIT_M < 10000)
+    print_test_row("맑은 날 시정 10km 기준", dry_low_vis, dry_high_vis)
+    low_known = [r for r in low_vis if r["rain"] is not None]
+    print_stat_row("  맑은 날 <10km", summarize(dry_low_vis), min_sample=MIN_SAMPLE)
+    print_stat_row("  맑은 날 ≥10km", summarize(dry_high_vis), min_sample=MIN_SAMPLE)
+    if low_known:
+        rainy_share = 100.0 * sum(1 for r in low_known if r["rain"] > 0) / len(low_known)
+        print(f"    (시정 <10km {len(low_known):,}편 중 비 온 시간대 {rainy_share:.0f}%)")
     print_test_row("강풍 vs 약풍", strong_wind, weak_wind)
     print("  ※ 같은 날·같은 비행기 편끼리는 서로 영향을 주므로(연결편 지연),")
     print("    실제 p-값은 위 숫자보다 조금 덜 확실하다고 보는 게 안전하다.")
