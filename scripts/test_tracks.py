@@ -207,7 +207,7 @@ def pick_matched_flights():
     flights = conn.execute("""
         SELECT flight_id, airline, scheduled_dt, estimated_dt
         FROM flights
-        WHERE status = '도착' AND airport = 'GMP'
+        WHERE io_type = 'I' AND status = '도착' AND airport = 'GMP'
           AND length(scheduled_dt) = 12 AND length(estimated_dt) = 12
           AND scheduled_dt >= ?
         ORDER BY estimated_dt DESC
@@ -328,7 +328,7 @@ def arrived_flight_ids(day_str):
     conn = ro_conn()
     rows = conn.execute("""
         SELECT DISTINCT flight_id FROM flights
-        WHERE status = '도착' AND airport = 'GMP' AND substr(scheduled_dt, 1, 8) = ?
+        WHERE io_type = 'I' AND status = '도착' AND airport = 'GMP' AND substr(scheduled_dt, 1, 8) = ?
     """, (day_str,)).fetchall()
     conn.close()
     # 편 번호 앞 0 표기가 섞여도 맞춰지게 정규화 (7C0122 → 7C122)

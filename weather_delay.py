@@ -92,7 +92,7 @@ def load_arrived_flights(cur):
     return cur.execute("""
         SELECT flight_id, scheduled_dt, estimated_dt
         FROM flights
-        WHERE status = '도착'
+        WHERE io_type = 'I' AND status = '도착'
     """).fetchall()
 
 

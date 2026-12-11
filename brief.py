@@ -40,6 +40,7 @@ GHOST_COND = """(
         SELECT 1 FROM flights g
         WHERE g.flight_id = f.flight_id
           AND g.scheduled_dt = f.scheduled_dt
+          AND g.io_type = f.io_type
           AND g.flight_key <> f.flight_key
           AND g.status IS NOT NULL AND g.status <> ''
     )
@@ -173,7 +174,7 @@ def brief_collection_log(conn):
 # ── 2. 항공편 ──────────────────────────────────────────────
 def brief_flights(conn):
     section("항공편 (flights)")
-    total = conn.execute("SELECT COUNT(*) FROM flights").fetchone()[0]
+    total = conn.execute("SELECT COUNT(*) FROM flights WHERE io_type = 'I'").fetchone()[0]
     if total == 0:
         print("  ⚠ 데이터 없음")
         return
@@ -181,7 +182,7 @@ def brief_flights(conn):
     # scheduled_dt는 KST라 '오늘'도 KST 날짜로 잡는다 (BACKLOG 5번).
     today = kstnow().strftime("%Y%m%d")
     today_cnt = conn.execute(
-        "SELECT COUNT(*) FROM flights WHERE substr(scheduled_dt,1,8) = ?", (today,)
+        "SELECT COUNT(*) FROM flights WHERE io_type = 'I' AND substr(scheduled_dt,1,8) = ?", (today,)
     ).fetchone()[0]
 
     # 상태가 빈 행을 세 종류로 나눈다. 위에서부터 먼저 맞는 쪽으로 분류하므로 서로 겹치지 않는다.
@@ -198,7 +199,7 @@ def brief_flights(conn):
                END AS kind,
                COUNT(*) AS n
         FROM flights f
-        WHERE f.status IS NULL OR f.status = ''
+        WHERE f.io_type = 'I' AND (f.status IS NULL OR f.status = '')
         GROUP BY kind
     """, (now_kst,))}
     ghost = blank.get("ghost", 0)
@@ -213,7 +214,7 @@ def brief_flights(conn):
     status_rows = conn.execute("""
         SELECT status AS st, COUNT(*) AS n
         FROM flights
-        WHERE status IS NOT NULL AND status != ''
+        WHERE io_type = 'I' AND status IS NOT NULL AND status != ''
         GROUP BY st
         ORDER BY n DESC
     """).fetchall()
@@ -243,7 +244,7 @@ def brief_cancel_rate(conn):
     q = f"""
         SELECT COUNT(*) AS n, COALESCE(SUM(status IN ({marks})), 0) AS c
         FROM flights
-        WHERE status IS NOT NULL AND status != ''
+        WHERE io_type = 'I' AND status IS NOT NULL AND status != ''
           AND substr(scheduled_dt, 1, 8) <= ? {{extra}}
     """
     allp = conn.execute(q.format(extra=""), (*CANCEL_STATUSES, today)).fetchone()

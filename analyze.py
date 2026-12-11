@@ -73,7 +73,7 @@ def analyze_delay_by_weather():
     rows = cur.execute("""
         SELECT airport, scheduled_dt, estimated_dt
         FROM flights
-        WHERE status = '도착'
+        WHERE io_type = 'I' AND status = '도착'
           AND scheduled_dt IS NOT NULL AND scheduled_dt != ''
           AND estimated_dt IS NOT NULL AND estimated_dt != ''
     """).fetchall()
@@ -120,7 +120,7 @@ def analyze_overall_delay():
     rows = cur.execute("""
         SELECT scheduled_dt, estimated_dt
         FROM flights
-        WHERE status = '도착'
+        WHERE io_type = 'I' AND status = '도착'
           AND scheduled_dt IS NOT NULL AND scheduled_dt != ''
           AND estimated_dt IS NOT NULL AND estimated_dt != ''
     """).fetchall()
@@ -158,7 +158,7 @@ def analyze_delay_by_airline():
     rows = cur.execute("""
         SELECT airline, scheduled_dt, estimated_dt
         FROM flights
-        WHERE status = '도착'
+        WHERE io_type = 'I' AND status = '도착'
           AND scheduled_dt IS NOT NULL AND scheduled_dt != ''
           AND estimated_dt IS NOT NULL AND estimated_dt != ''
     """).fetchall()
@@ -200,7 +200,7 @@ def analyze_delay_by_hour():
     rows = cur.execute("""
         SELECT scheduled_dt, estimated_dt
         FROM flights
-        WHERE status = '도착'
+        WHERE io_type = 'I' AND status = '도착'
           AND scheduled_dt IS NOT NULL AND scheduled_dt != ''
           AND estimated_dt IS NOT NULL AND estimated_dt != ''
     """).fetchall()
@@ -233,7 +233,7 @@ def main():
     cur = conn.cursor()
 
     # 1) 전체 저장 건수
-    total = cur.execute("SELECT COUNT(*) FROM flights").fetchone()[0]
+    total = cur.execute("SELECT COUNT(*) FROM flights WHERE io_type = 'I'").fetchone()[0]
     print(f"📊 저장된 김포 도착편: 총 {total}건\n")
 
     # 2) 상태별 분포 (도착/지연/결항 등)
@@ -241,6 +241,7 @@ def main():
     rows = cur.execute("""
         SELECT status, COUNT(*) AS cnt
         FROM flights
+        WHERE io_type = 'I'
         GROUP BY status
         ORDER BY cnt DESC
     """).fetchall()
@@ -252,6 +253,7 @@ def main():
     rows = cur.execute("""
         SELECT airline, COUNT(*) AS cnt
         FROM flights
+        WHERE io_type = 'I'
         GROUP BY airline
         ORDER BY cnt DESC
         LIMIT 10
@@ -260,7 +262,10 @@ def main():
         print(f"  {r['airline']} : {r['cnt']}건")
 
     # 4) 상태변경 이력 건수
-    events = cur.execute("SELECT COUNT(*) FROM flight_events").fetchone()[0]
+    events = cur.execute("""
+        SELECT COUNT(*) FROM flight_events
+        WHERE flight_key IN (SELECT flight_key FROM flights WHERE io_type = 'I')
+    """).fetchone()[0]
     print(f"\n📝 상태변경 이력: {events}건")
 
     # 5) 최근 수집 로그 5건

@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       path:
-        description: "엔드포인트 경로 (기본 departure)"
+        description: "엔드포인트 경로 (기본 depart)"
         required: false
-        default: "departure"
+        default: "depart"
 
 permissions:
   contents: read
