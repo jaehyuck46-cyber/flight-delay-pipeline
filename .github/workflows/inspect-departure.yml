@@ -1,0 +1,38 @@
+name: 출발편 엔드포인트 확인 (수동, 읽기 전용)
+
+# v1.1 출발편 수집 전에 한 번 돌려 보는 확인용 워크플로.
+# - 수동 실행(workflow_dispatch)만 있고 schedule은 없다.
+# - DB에 쓰지 않고 커밋·푸시도 하지 않는다 → 수집 워크플로(collect.yml)와 무관.
+# - 키는 Actions secret에서만 받고, 스크립트가 로그에 찍기 전에 지운다.
+
+on:
+  workflow_dispatch:
+    inputs:
+      path:
+        description: "엔드포인트 경로 (기본 departure)"
+        required: false
+        default: "departure"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: 코드 내려받기
+        uses: actions/checkout@v6
+
+      - name: 파이썬 설치
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: 출발편 엔드포인트 호출
+        env:
+          KAC_SERVICE_KEY: ${{ secrets.KAC_SERVICE_KEY }}
+          DEP_PATH: ${{ inputs.path }}
+        run: python scripts/inspect_departure.py --path "$DEP_PATH"
