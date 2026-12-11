@@ -8,6 +8,7 @@ analyze.py — 저장된 데이터 확인/요약 파일
 from collections import defaultdict
 from datetime import datetime
 
+from config import DELAY_THRESHOLD_MIN
 from db import get_connection, log_arrival_cond
 
 
@@ -98,7 +99,7 @@ def analyze_delay_by_weather():
         label = RAIN_TYPE_LABEL.get(w["rain_type"], f"코드{w['rain_type']}")
         s = stats[label]
         s[0] += 1
-        if delay_min >= 15:
+        if delay_min >= DELAY_THRESHOLD_MIN:
             s[1] += 1
 
     print("\n── 날씨(강수형태)별 15분 지연율 ──")
@@ -135,7 +136,7 @@ def analyze_overall_delay():
             continue
         delay_min = (est - sched).total_seconds() / 60
         total += 1
-        if delay_min >= 15:
+        if delay_min >= DELAY_THRESHOLD_MIN:
             delayed_15 += 1
         if delay_min > 0:
             delayed_0 += 1
@@ -145,7 +146,7 @@ def analyze_overall_delay():
         print("  분석 대상 없음 (도착편 데이터 부족)")
         return
     print(f"  대상 {total}건 중")
-    print(f"  15분 이상 지연: {delayed_15}건 ({delayed_15 / total * 100:.1f}%)")
+    print(f"  {DELAY_THRESHOLD_MIN}분 이상 지연: {delayed_15}건 ({delayed_15 / total * 100:.1f}%)")
     print(f"  0분 초과 지연 : {delayed_0}건 ({delayed_0 / total * 100:.1f}%)")
 
 
@@ -173,7 +174,7 @@ def analyze_delay_by_airline():
         delay_min = (est - sched).total_seconds() / 60
         s = stats[r["airline"] or "(없음)"]
         s[0] += 1
-        if delay_min >= 15:
+        if delay_min >= DELAY_THRESHOLD_MIN:
             s[1] += 1
         if delay_min > 0:
             s[2] += 1
@@ -215,7 +216,7 @@ def analyze_delay_by_hour():
         delay_min = (est - sched).total_seconds() / 60
         s = stats[sched.hour]
         s[0] += 1
-        if delay_min >= 15:
+        if delay_min >= DELAY_THRESHOLD_MIN:
             s[1] += 1
 
     print("\n── 시간대별 15분 지연율 ──")
