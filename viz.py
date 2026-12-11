@@ -9,12 +9,19 @@ viz.py — 저장된 데이터로 정적 차트(HTML) 하나를 만든다.
 """
 
 import json
+import sys
 from pathlib import Path
 from collections import defaultdict
 from datetime import datetime
 
 from airlines import airline_label
+from config import DELAY_THRESHOLD_MIN
 from db import get_connection
+
+# 로컬 콘솔(cp949)에서 마지막 ✅ 출력 때 UnicodeEncodeError가 나던 문제 (BACKLOG 7번).
+# brief.py·data_brief.py와 같은 방식으로 출력 인코딩을 UTF-8로 맞춘다.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 OUT_DIR = Path(__file__).parent / "docs"
 OUT_PATH = OUT_DIR / "viz.html"
@@ -54,7 +61,7 @@ def delay_by_airline(rows, min_flights=20):
         delay = (est - sched).total_seconds() / 60
         s = stats[airline_label(r["airline"])]   # IATA 기준 (airlines.csv)
         s[0] += 1
-        if delay >= 15:
+        if delay >= DELAY_THRESHOLD_MIN:
             s[1] += 1
 
     out = [(name, cnt, d15) for name, (cnt, d15) in stats.items() if cnt >= min_flights]
@@ -75,7 +82,7 @@ def delay_by_hour(rows):
         delay = (est - sched).total_seconds() / 60
         s = stats[sched.hour]
         s[0] += 1
-        if delay >= 15:
+        if delay >= DELAY_THRESHOLD_MIN:
             s[1] += 1
 
     hours = sorted(stats)
