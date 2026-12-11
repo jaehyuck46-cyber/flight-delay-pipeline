@@ -22,6 +22,16 @@ def get_connection():
     return conn
 
 
+def log_arrival_cond(conn):
+    """collection_log에서 '도착 수집 실행'만 고르는 WHERE 조건.
+
+    v1.1부터 collection_log에 io_type 칸이 생긴다(collect.py가 init_db에서 추가).
+    아직 수집을 한 번도 안 돌린 옛 DB에는 칸이 없고 전부 도착 실행이라 '1=1'을 돌려준다.
+    """
+    cols = [r[1] for r in conn.execute("PRAGMA table_info(collection_log)")]
+    return "io_type = 'I'" if "io_type" in cols else "1=1"
+
+
 def init_db():
     """테이블 5개를 만든다. 이미 있으면 그냥 넘어감."""
     conn = get_connection()

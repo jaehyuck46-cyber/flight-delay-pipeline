@@ -16,6 +16,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from brief import KST_OFFSET, VIS_UNIT_M
+from db import log_arrival_cond
 from data_brief import (BASE_WHERE, D15_MIN, DB_PATH, DELAY_EXPR, MIN_AIRLINE_SAMPLE,
                         WEATHER_STN, get_conn, utcnow)
 from weather_delay import (DELAY_THRESHOLD_MIN, build_dataset, chi2_2x2_pvalue,
@@ -108,12 +109,13 @@ def build_meta():
 
 def build_health_flights(conn):
     last_ok = conn.execute(
-        "SELECT MAX(collected_at) FROM collection_log WHERE io_type = 'I' AND success = 1"
+        f"SELECT MAX(collected_at) FROM collection_log WHERE {log_arrival_cond(conn)} AND success = 1"
     ).fetchone()[0]
     last_kst = datetime.fromisoformat(last_ok) if last_ok else None
     cutoff = (now_kst() - timedelta(hours=24)).strftime("%Y-%m-%d %H:%M:%S")
     failures = conn.execute(
-        "SELECT COUNT(*) FROM collection_log WHERE io_type = 'I' AND success = 0 AND collected_at >= ?", (cutoff,)
+        f"SELECT COUNT(*) FROM collection_log WHERE {log_arrival_cond(conn)} AND success = 0 AND collected_at >= ?",
+        (cutoff,)
     ).fetchone()[0]
     elapsed = elapsed_since(last_kst)
     return {

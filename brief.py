@@ -14,6 +14,8 @@ import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from db import log_arrival_cond
+
 DB_PATH = Path(__file__).parent / "data" / "flights.db"
 STALE_HOURS = 12          # 마지막 수집이 이 시간 이상 지났으면 경고 (실제 수집 간격 중앙값 5~9시간 반영)
 # 시정이 이 값(m) 미만이면 경고.
@@ -121,14 +123,15 @@ def brief_collection_log(conn):
     section("수집 로그 (collection_log)")
     # 실패한 실행도 collection_log에 남기 때문에, '마지막 수집'은 성공한 실행만 본다.
     # (실패 행까지 MAX로 잡으면 수집이 멈춰도 경과 시간이 짧게 나와 경고가 안 뜬다)
-    r = conn.execute("""
+    arr = log_arrival_cond(conn)   # 도착 수집 실행만 (출발편은 아래에 따로)
+    r = conn.execute(f"""
         SELECT MAX(CASE WHEN success = 1 THEN collected_at END) AS last_ok,
                MAX(CASE WHEN success = 0 THEN collected_at END) AS last_fail,
                COUNT(*)                       AS total,
                COALESCE(SUM(success), 0)      AS ok,
                COALESCE(SUM(1 - success), 0)  AS fail
         FROM collection_log
-        WHERE io_type = 'I'
+        WHERE {arr}
     """).fetchone()
     if r["total"] == 0:
         print("  ⚠ 데이터 없음")
@@ -153,13 +156,16 @@ def brief_collection_log(conn):
     # 가장 최근 실패가 마지막 성공보다 뒤라면, 지금 실패가 이어지는 중일 수 있다.
     if r["last_fail"] is not None and (r["last_ok"] is None or r["last_fail"] > r["last_ok"]):
         msg = conn.execute(
-            "SELECT error_message FROM collection_log WHERE io_type = 'I' AND success = 0 "
+            f"SELECT error_message FROM collection_log WHERE {arr} AND success = 0 "
             "ORDER BY collected_at DESC LIMIT 1"
         ).fetchone()["error_message"]
         row("마지막 실패 (KST)", r["last_fail"])
         print(f"  ⚠ 최근 실행이 실패했습니다: {msg}")
 
     # 출발편 수집(v1.1)은 위 도착 수치와 섞지 않고 한 줄로 따로 보여준다.
+    if arr == "1=1":
+        row("출발편 수집", "아직 기록 없음")
+        return
     d = conn.execute("""
         SELECT COUNT(*) AS total, COALESCE(SUM(success), 0) AS ok,
                MAX(CASE WHEN success = 1 THEN collected_at END) AS last_ok,
