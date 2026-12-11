@@ -15,6 +15,7 @@ import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from airlines import SQL_GROUP_KEY, SQL_JOIN, SQL_LABEL, attach_airline_map
 from config import DELAY_THRESHOLD_MIN
 
 DB_PATH = Path(__file__).parent / "data" / "flights.db"
@@ -308,16 +309,20 @@ def brief_delay_summary(conn):
 # ── 3. 항공사별 지연율 TOP 5 ──────────────────────────────
 def brief_airline(conn):
     section(f"3. 항공사별 지연율 TOP 5 (표본 ≥ {MIN_AIRLINE_SAMPLE}편)")
+    # 항공사는 IATA 코드 기준으로 묶는다 (airlines.csv, 티웨이·트리니티 = TW 하나)
+    attach_airline_map(conn)
     rows = conn.execute(f"""
         WITH base AS (
-            SELECT airline, {DELAY_EXPR} AS delay_min FROM flights WHERE {BASE_WHERE}
+            SELECT {SQL_GROUP_KEY} AS grp, {SQL_LABEL} AS airline, {DELAY_EXPR} AS delay_min
+            FROM flights {SQL_JOIN}
+            WHERE {BASE_WHERE}
         )
-        SELECT airline,
+        SELECT MAX(airline)                            AS airline,
                COUNT(*)                                AS n,
                AVG(delay_min)                          AS avg_delay,
                100.0 * SUM(delay_min > 0) / COUNT(*)   AS delay_rate
         FROM base
-        GROUP BY airline
+        GROUP BY grp
         HAVING COUNT(*) >= {MIN_AIRLINE_SAMPLE}
         ORDER BY delay_rate DESC
         LIMIT 5

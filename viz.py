@@ -14,6 +14,7 @@ from pathlib import Path
 from collections import defaultdict
 from datetime import datetime
 
+from airlines import airline_label
 from config import DELAY_THRESHOLD_MIN
 from db import get_connection
 
@@ -58,7 +59,7 @@ def delay_by_airline(rows, min_flights=20):
         if sched is None or est is None:
             continue
         delay = (est - sched).total_seconds() / 60
-        s = stats[r["airline"] or "(없음)"]
+        s = stats[airline_label(r["airline"])]   # IATA 기준 (airlines.csv)
         s[0] += 1
         if delay >= DELAY_THRESHOLD_MIN:
             s[1] += 1
