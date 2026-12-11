@@ -48,6 +48,8 @@ TOKEN_URL = ("https://auth.opensky-network.org/auth/realms/"
 CLIENT_ID = (os.getenv("OPENSKY_CLIENT_ID") or "").strip()
 CLIENT_SECRET = (os.getenv("OPENSKY_CLIENT_SECRET") or "").strip()
 KST = timezone(timedelta(hours=9))
+# collection_log에 위치 수집 실패를 남길 때 airport 칸에 넣는 값 (항공편 수집 GMP와 구분)
+LOG_SOURCE = "ADSB"
 
 # 김포공항 주변 영역 (bounding box) — 위경도 '네모 상자'로 김포 근처만 필터.
 #   states/all 은 이 네모 안에 든 항공기만 돌려준다.
@@ -88,15 +90,22 @@ def get_token():
         TOKEN_URL, data=data,
         headers={"Content-Type": "application/x-www-form-urlencoded"},
     )
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            tok = json.loads(r.read().decode("utf-8"))
-        return tok.get("access_token")
-    except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", "ignore")
-        print(f"⚠ 토큰 발급 실패 (HTTP {e.code}) — client_id/secret 확인 필요")
-        print(f"  서버 응답: {body[:200]}")
-        sys.exit(1)
+    # collect.py·weather.py와 같은 재시도 패턴: 최대 3회, 3초→6초 대기.
+    # HTTPError(키 오류 등)는 다시 해도 똑같이 실패하니 재시도 없이 바로 올린다.
+    for attempt in range(1, 4):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                tok = json.loads(r.read().decode("utf-8"))
+            return tok.get("access_token")
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", "ignore")
+            print(f"  서버 응답: {body[:200]}")
+            raise RuntimeError(f"토큰 발급 실패 (HTTP {e.code}) — client_id/secret 확인 필요") from e
+        except (urllib.error.URLError, TimeoutError) as e:
+            print(f"[retry] token attempt {attempt} failed: {e}")
+            if attempt == 3:
+                raise
+            time.sleep(attempt * 3)
 
 
 def fetch_states():
@@ -115,6 +124,10 @@ def fetch_states():
     url = f"{STATES_URL}?{params}"
     headers = {"Authorization": f"Bearer {token}"} if token else {}
 
+    # collect.py·weather.py와 같은 재시도 패턴: 최대 3회, 3초→6초 대기.
+    #   URLError는 '연결' 단계 실패만 잡고, 응답을 읽다가 나는 타임아웃은
+    #   TimeoutError로 따로 나서 둘 다 잡아야 한다.
+    #   HTTPError는 URLError의 자식이라 먼저 잡아야 상태 코드를 볼 수 있다.
     last_err = None
     for attempt in range(1, 4):  # 1, 2, 3회 시도
         try:
@@ -124,18 +137,36 @@ def fetch_states():
             print(f"[track] OpenSky 응답 수신 ({mode} 모드, {attempt}회차)")
             return raw
         except urllib.error.HTTPError as e:
-            last_err = f"HTTP {e.code}"
+            last_err = e
             if e.code == 429:
                 print(f"  요청 제한(429) — 잠깐 쉬고 재시도… ({attempt}/3)")
             else:
                 print(f"  HTTP 오류 {e.code} — 재시도… ({attempt}/3)")
-        except urllib.error.URLError as e:
-            last_err = str(e.reason)
-            print(f"  네트워크 오류({e.reason}) — 재시도… ({attempt}/3)")
-        time.sleep(2 * attempt)  # 갈수록 조금 더 쉬었다 재시도
+        except (urllib.error.URLError, TimeoutError) as e:
+            last_err = e
+            print(f"[retry] states attempt {attempt} failed: {e}")
+        if attempt < 3:
+            time.sleep(attempt * 3)  # 3초, 6초 쉬고 재시도
 
-    print(f"❌ OpenSky 호출 3회 모두 실패: {last_err}")
-    sys.exit(1)
+    raise RuntimeError(f"OpenSky 호출 3회 모두 실패: {type(last_err).__name__}: {last_err}")
+
+
+def log_failure(error):
+    """위치 수집이 실패했을 때 collection_log에 success=0과 에러 내용을 남긴다.
+
+    collect.py의 log_failure()와 같은 방식이다. 다만 collection_log는 원래
+    항공편 수집(airport='GMP') 기록이라, 위치 수집 실패는 airport에 LOG_SOURCE('ADSB')를
+    넣어 구분한다. brief.py·export_dashboard.py의 항공편 수집 집계는 airport='GMP'만 본다.
+    ADS-B는 백필이 안 돼서 실패한 시간대 위치는 복구되지 않으므로, 기록이라도 남긴다.
+    """
+    conn = get_connection()
+    conn.execute("""
+        INSERT INTO collection_log
+            (collected_at, airport, rows_fetched, rows_changed, success, error_message)
+        VALUES (?,?,?,?,?,?)
+    """, (now_kst(), LOG_SOURCE, None, None, 0, f"{type(error).__name__}: {error}"))
+    conn.commit()
+    conn.close()
 
 
 def parse_states(raw):
@@ -207,7 +238,16 @@ if __name__ == "__main__":
     init_db()                            # flight_tracks 테이블 없으면 만들기
     inspect = "--inspect" in sys.argv    # --inspect 붙었나?
 
-    raw = fetch_states()
+    try:
+        raw = fetch_states()
+    except Exception as e:
+        # 토큰·재시도 3회 실패 등 '받아오기' 단계의 모든 실패.
+        # 실패를 기록한 뒤 exit 1로 끝내야 Actions 단계도 빨간불로 남는다 (collect.py와 같음).
+        # --inspect(미리보기)는 DB를 건드리지 않으므로 기록하지 않는다.
+        if not inspect:
+            log_failure(e)
+        print(f"❌ [track] failed: {type(e).__name__}: {e}")
+        sys.exit(1)
     rows = parse_states(raw)
 
     if not rows:
