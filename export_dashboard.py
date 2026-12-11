@@ -91,7 +91,7 @@ def delay_row_stats(r):
 
 
 DELAY_AGG = f"""COUNT(*) AS n,
-               SUM(delay_min > {D15_MIN}) AS delayed,
+               SUM(delay_min >= {D15_MIN}) AS delayed,
                AVG(delay_min) AS avg_delay"""
 
 
@@ -254,8 +254,8 @@ def build_weather_effect(conn):
                 "delay_rate_pct": round1(s["delay_rate"]),
                 "avg_delay_min": round1(s["avg_delay"])}
 
-    a_yes = sum(1 for r in rainy if r["delay_min"] > DELAY_THRESHOLD_MIN)
-    b_yes = sum(1 for r in clear if r["delay_min"] > DELAY_THRESHOLD_MIN)
+    a_yes = sum(1 for r in rainy if r["delay_min"] >= DELAY_THRESHOLD_MIN)
+    b_yes = sum(1 for r in clear if r["delay_min"] >= DELAY_THRESHOLD_MIN)
     p = chi2_2x2_pvalue(a_yes, len(rainy) - a_yes, b_yes, len(clear) - b_yes)
     # 표본 한계를 보여주는 값이라, rain 그룹에 실제로 들어간 행의 날짜만 센다.
     rain_days = len({r["date"] for r in rainy})

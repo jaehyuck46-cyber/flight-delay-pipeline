@@ -192,7 +192,7 @@
   </section>
 
   <footer>
-    출처: 한국공항공사 · 기상청 ASOS(서울 108) · 15분 초과 지연 기준 ·
+    출처: 한국공항공사 · 기상청 ASOS(서울 108) · 15분 이상 지연 기준 ·
     <a class="num" href="https://github.com/jaehyuck46-cyber/flight-delay-pipeline" target="_blank" rel="noopener">GitHub ↗</a>
   </footer>
 </main>
@@ -251,7 +251,7 @@ function renderKpis(d, trendPast) {
 }
 
 function renderTrend(d, trendPast) {
-  $("trendCaption").textContent = `${d.meta.delay_threshold_min ?? DASH}분 초과 · 일별`;
+  $("trendCaption").textContent = `${d.meta.delay_threshold_min ?? DASH}분 이상 · 일별`;
   const avg = d.summary.cumulative.delay_rate_pct;
   const labels = trendPast.map((r) => mmdd(r.date));
   const values = trendPast.map((r) => (isNum(r.delay_rate_pct) ? r.delay_rate_pct : null));

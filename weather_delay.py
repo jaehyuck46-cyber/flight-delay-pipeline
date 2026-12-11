@@ -188,12 +188,12 @@ def fmt_range_km(low, high):
 
 
 def summarize(rows):
-    """편수 / 평균 지연(분) / 15분초과 지연율(%)을 계산한다."""
+    """편수 / 평균 지연(분) / 15분 이상 지연율(%)을 계산한다."""
     n = len(rows)
     if n == 0:
         return {"count": 0, "avg_delay": None, "delay_rate": None}
     avg_delay = sum(r["delay_min"] for r in rows) / n
-    delayed = sum(1 for r in rows if r["delay_min"] > DELAY_THRESHOLD_MIN)
+    delayed = sum(1 for r in rows if r["delay_min"] >= DELAY_THRESHOLD_MIN)
     delay_rate = delayed / n * 100
     return {"count": n, "avg_delay": avg_delay, "delay_rate": delay_rate}
 
@@ -219,7 +219,7 @@ def print_stat_row(label, stats, min_sample=None):
     line = (
         f"  {name} : {stats['count']:>5}건   "
         f"평균지연 {stats['avg_delay']:>6.1f}분   "
-        f"지연율(15분초과) {stats['delay_rate']:>5.1f}%"
+        f"지연율(15분 이상) {stats['delay_rate']:>5.1f}%"
     )
     if min_sample is not None and stats["count"] < min_sample:
         line += "   ⚠ 표본 부족"
@@ -366,8 +366,8 @@ def print_test_row(label, group_a, group_b):
         print(f"  {name} : 한쪽 그룹이 비어 있어 검정 불가")
         return
 
-    a_yes = sum(1 for r in group_a if r["delay_min"] > DELAY_THRESHOLD_MIN)
-    b_yes = sum(1 for r in group_b if r["delay_min"] > DELAY_THRESHOLD_MIN)
+    a_yes = sum(1 for r in group_a if r["delay_min"] >= DELAY_THRESHOLD_MIN)
+    b_yes = sum(1 for r in group_b if r["delay_min"] >= DELAY_THRESHOLD_MIN)
     p_chi = chi2_2x2_pvalue(a_yes, len(group_a) - a_yes, b_yes, len(group_b) - b_yes)
     _, p_t = welch_t_pvalue([r["delay_min"] for r in group_a],
                             [r["delay_min"] for r in group_b])
