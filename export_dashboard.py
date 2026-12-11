@@ -15,7 +15,7 @@ import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from brief import KST_OFFSET, VIS_UNIT_M
+from brief import FLIGHT_LOG_SOURCE, KST_OFFSET, VIS_UNIT_M
 from data_brief import (BASE_WHERE, D15_MIN, DB_PATH, DELAY_EXPR, MIN_AIRLINE_SAMPLE,
                         WEATHER_STN, get_conn, utcnow)
 from weather_delay import (DELAY_THRESHOLD_MIN, build_dataset, chi2_2x2_pvalue,
@@ -32,8 +32,8 @@ FLIGHTS_STALE_MIN = 24 * 60
 WEATHER_WARN_MIN = 36 * 60
 WEATHER_STALE_MIN = 72 * 60
 
-# summary 등은 data_brief.D15_MIN, weather_effect는 weather_delay.DELAY_THRESHOLD_MIN을 쓴다.
-# meta에는 한 값만 적으므로 둘이 어긋나면 바로 멈춘다.
+# summary 등은 data_brief.D15_MIN, weather_effect는 weather_delay의 DELAY_THRESHOLD_MIN을 쓴다.
+# 둘 다 config.DELAY_THRESHOLD_MIN에서 오지만, meta에는 한 값만 적으므로 어긋나면 바로 멈춘다.
 assert D15_MIN == DELAY_THRESHOLD_MIN, "data_brief.D15_MIN과 weather_delay.DELAY_THRESHOLD_MIN이 다릅니다"
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -91,7 +91,7 @@ def delay_row_stats(r):
 
 
 DELAY_AGG = f"""COUNT(*) AS n,
-               SUM(delay_min > {D15_MIN}) AS delayed,
+               SUM(delay_min >= {D15_MIN}) AS delayed,
                AVG(delay_min) AS avg_delay"""
 
 
@@ -108,12 +108,14 @@ def build_meta():
 
 def build_health_flights(conn):
     last_ok = conn.execute(
-        "SELECT MAX(collected_at) FROM collection_log WHERE success = 1"
+        "SELECT MAX(collected_at) FROM collection_log WHERE success = 1 AND airport = ?",
+        (FLIGHT_LOG_SOURCE,),
     ).fetchone()[0]
     last_kst = datetime.fromisoformat(last_ok) if last_ok else None
     cutoff = (now_kst() - timedelta(hours=24)).strftime("%Y-%m-%d %H:%M:%S")
     failures = conn.execute(
-        "SELECT COUNT(*) FROM collection_log WHERE success = 0 AND collected_at >= ?", (cutoff,)
+        "SELECT COUNT(*) FROM collection_log WHERE success = 0 AND airport = ? AND collected_at >= ?",
+        (FLIGHT_LOG_SOURCE, cutoff),
     ).fetchone()[0]
     elapsed = elapsed_since(last_kst)
     return {
@@ -254,8 +256,8 @@ def build_weather_effect(conn):
                 "delay_rate_pct": round1(s["delay_rate"]),
                 "avg_delay_min": round1(s["avg_delay"])}
 
-    a_yes = sum(1 for r in rainy if r["delay_min"] > DELAY_THRESHOLD_MIN)
-    b_yes = sum(1 for r in clear if r["delay_min"] > DELAY_THRESHOLD_MIN)
+    a_yes = sum(1 for r in rainy if r["delay_min"] >= DELAY_THRESHOLD_MIN)
+    b_yes = sum(1 for r in clear if r["delay_min"] >= DELAY_THRESHOLD_MIN)
     p = chi2_2x2_pvalue(a_yes, len(rainy) - a_yes, b_yes, len(clear) - b_yes)
     # 표본 한계를 보여주는 값이라, rain 그룹에 실제로 들어간 행의 날짜만 센다.
     rain_days = len({r["date"] for r in rainy})
