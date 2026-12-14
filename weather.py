@@ -17,6 +17,7 @@ import os
 import sys
 import json
 import time
+import http.client
 import urllib.request
 import urllib.error
 from datetime import datetime, timezone, timedelta
@@ -88,7 +89,10 @@ def fetch_asos(start_dt, end_dt, stn=SEOUL_STN):
                 with urllib.request.urlopen(req, timeout=60) as r:
                     text = r.read().decode("utf-8")
                 break
-            except (urllib.error.URLError, TimeoutError) as e:
+            # 응답 도중 서버가 연결을 끊으면(RemoteDisconnected, ConnectionResetError)
+            # URLError가 아닌 http.client / OSError 계열 예외가 나서, 이것도 같이 재시도한다.
+            except (urllib.error.URLError, TimeoutError,
+                    http.client.HTTPException, ConnectionError) as e:
                 print("[retry] page " + str(page) + " attempt " + str(attempt) + " failed: " + str(e))
                 if attempt == 3:
                     raise
