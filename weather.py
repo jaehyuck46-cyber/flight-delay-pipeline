@@ -16,13 +16,13 @@ weather.py — 서울(108) ASOS 시간관측 수집 파일
 import os
 import sys
 import json
-import time
-import urllib.request
-import urllib.error
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 from db import get_connection, init_db
+from net import Deadline, get_text
+
+COLLECT_BUDGET_SEC = 45
 
 # .env 파일에서 API 키를 읽어온다 (collect.py 와 동일한 방식)
 try:
@@ -51,7 +51,7 @@ def yesterday():
     return (datetime.now(KST) - timedelta(days=1)).strftime("%Y%m%d")
 
 
-def fetch_asos(start_dt, end_dt, stn=SEOUL_STN):
+def fetch_asos(start_dt, end_dt, stn=SEOUL_STN, budget_sec=None):
     """ASOS 시간자료 API를 호출해 관측 데이터(item 리스트)를 받아온다.
 
     start_dt, end_dt: "YYYYMMDD" 문자열 (예: "20260826")
@@ -67,6 +67,7 @@ def fetch_asos(start_dt, end_dt, stn=SEOUL_STN):
     items = []
     page = 1
     total_count = None
+    deadline = Deadline(budget_sec)   # None이면 제한 없음 (backfill용)
 
     while True:
         url = (
@@ -77,22 +78,8 @@ def fetch_asos(start_dt, end_dt, stn=SEOUL_STN):
             f"&endDt={end_dt}&endHh=23"
             f"&stnIds={stn}"
         )
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-
-        # 재시도: 통신 에러가 나면 쉬었다가 다시 (최대 3번) — collect.py 와 동일 패턴
-        # URLError는 '연결' 단계 실패만 잡는다. 연결된 뒤 응답을 '읽다가' 시간이 넘으면
-        # TimeoutError(= socket.timeout)가 따로 나서, 둘 다 같은 규칙으로 재시도한다.
-        text = None
-        for attempt in range(1, 4):
-            try:
-                with urllib.request.urlopen(req, timeout=60) as r:
-                    text = r.read().decode("utf-8")
-                break
-            except (urllib.error.URLError, TimeoutError) as e:
-                print("[retry] page " + str(page) + " attempt " + str(attempt) + " failed: " + str(e))
-                if attempt == 3:
-                    raise
-                time.sleep(attempt * 3)
+        # 연결·읽기 타임아웃, 5·15·45초 백오프, 시간 예산은 net.get_text가 처리한다 (collect.py와 같은 규칙).
+        text = get_text(url, "asos page " + str(page), deadline)
 
         data = json.loads(text)
 
@@ -227,7 +214,8 @@ def collect():
     """기본 실행: 어제 하루치를 수집해 저장한다."""
     init_db()
     y = yesterday()
-    items = fetch_asos(y, y)
+    # 30분마다 도는 수집 회차 안에서는 45초까지만 쓴다 (평소 1초 안팎). backfill은 제한 없음.
+    items = fetch_asos(y, y, budget_sec=COLLECT_BUDGET_SEC)
     rows = parse_rows(items, SEOUL_STN)
     save_many(rows)
 

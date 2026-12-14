@@ -11,13 +11,11 @@ Usage:
 
 import os
 import sys
-import time
-import urllib.request
-import urllib.error
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 
 from db import get_connection, init_db
+from net import Deadline, get_text
 
 try:
     from dotenv import load_dotenv
@@ -32,6 +30,9 @@ SERVICE_KEY = (os.getenv("KAC_SERVICE_KEY") or "").strip()
 KST = timezone(timedelta(hours=9))
 TARGET_AIRPORT = "GMP"
 GIMPO_ENCODED = "%EA%B9%80%ED%8F%AC"
+# 도착·출발 각각 쓸 수 있는 시간(초). 평소 한 방향은 2~3분(21페이지).
+# 2 × 200초 = 6분 40초라, 날씨·항공기위치·커밋까지 합쳐도 한 회차가 10분을 넘지 않는다.
+ENDPOINT_BUDGET_SEC = 200
 
 
 def now_kst():
@@ -46,9 +47,13 @@ def fetch_all_departures(max_pages=25):
     return fetch_all(DEPART_URL, "departures", max_pages)
 
 
-def fetch_all(base_url, label, max_pages=25):
+def fetch_all(base_url, label, max_pages=25, budget_sec=ENDPOINT_BUDGET_SEC):
     if not SERVICE_KEY:
         raise RuntimeError("KAC_SERVICE_KEY is missing")
+
+    # 도착·출발 각각 budget_sec 안에 끝낸다. 예산이 모자라면 이번 회차 그 방향은 실패로 기록되고,
+    # 다음 30분 회차가 다시 받는다 (API가 D-3까지 다시 주므로 빠지지 않음).
+    deadline = Deadline(budget_sec)
 
     flights = []
     total_count = None
@@ -58,22 +63,8 @@ def fetch_all(base_url, label, max_pages=25):
             f"{base_url}?serviceKey={SERVICE_KEY}"
             f"&numOfRows=100&pageNo={page}&airport={GIMPO_ENCODED}"
         )
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-
-        # 재시도: 타임아웃 등 통신 에러가 나면 쉬었다가 다시 (최대 3번)
-        # URLError는 '연결' 단계 실패만 잡는다. 연결된 뒤 응답을 '읽다가' 시간이 넘으면
-        # TimeoutError(= socket.timeout)가 따로 나서, 둘 다 같은 규칙으로 재시도한다.
-        text = None
-        for attempt in range(1, 4):                     # 1, 2, 3번째 시도
-            try:
-                with urllib.request.urlopen(req, timeout=60) as r:
-                    text = r.read().decode("utf-8")
-                break                                    # 성공하면 반복 탈출
-            except (urllib.error.URLError, TimeoutError) as e:
-                print("[retry] page " + str(page) + " attempt " + str(attempt) + " failed: " + str(e))
-                if attempt == 3:                         # 3번째도 실패하면
-                    raise                                # 그때는 진짜 포기(에러 던짐)
-                time.sleep(attempt * 3)                  # 3초, 6초 쉬고 재시도
+        # 연결·읽기 타임아웃, 5·15·45초 백오프, 시간 예산은 net.get_text가 처리한다.
+        text = get_text(url, label + " page " + str(page), deadline)
 
         root = ET.fromstring(text)
         result_code = root.findtext(".//resultCode")
