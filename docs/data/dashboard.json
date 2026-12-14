@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-15T07:35:08+09:00",
+    "generated_at": "2026-12-15T08:03:56+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,26 +9,26 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-15T07:33:10+09:00",
+      "last_success": "2026-12-15T08:02:36+09:00",
       "elapsed_min": 1,
       "failures_24h": 24,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-14T23:00:00+09:00",
-      "elapsed_min": 515,
+      "elapsed_min": 543,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 0,
+      "arrived": 2,
       "delayed": 0,
-      "delay_rate_pct": null,
-      "avg_delay_min": null
+      "delay_rate_pct": 0.0,
+      "avg_delay_min": -11.0
     },
     "cumulative": {
-      "arrived": 19538,
+      "arrived": 19540,
       "delayed": 2861,
       "delay_rate_pct": 14.6,
       "avg_delay_min": -0.0,
@@ -45,12 +45,6 @@
     "visibility_m": 49570
   },
   "daily_trend": [
-    {
-      "date": "2026-11-15",
-      "arrived": 175,
-      "delay_rate_pct": 5.7,
-      "rain_mm": 0.0
-    },
     {
       "date": "2026-11-16",
       "arrived": 173,
@@ -224,6 +218,12 @@
       "arrived": 167,
       "delay_rate_pct": 13.2,
       "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-15",
+      "arrived": 2,
+      "delay_rate_pct": 0.0,
+      "rain_mm": null
     }
   ],
   "by_airline": [
@@ -284,7 +284,7 @@
     {
       "name": "아시아나항공",
       "iata": "OZ",
-      "arrived": 2571,
+      "arrived": 2573,
       "delay_rate_pct": 9.2
     },
     {
@@ -351,7 +351,7 @@
   "by_hour": [
     {
       "hour": 7,
-      "arrived": 270,
+      "arrived": 272,
       "delay_rate_pct": 0.7
     },
     {
