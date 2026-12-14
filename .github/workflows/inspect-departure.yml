@@ -34,5 +34,6 @@ jobs:
       - name: 출발편 엔드포인트 호출
         env:
           KAC_SERVICE_KEY: ${{ secrets.KAC_SERVICE_KEY }}
+          KMA_SERVICE_KEY: ${{ secrets.KMA_SERVICE_KEY }}
           DEP_PATH: ${{ inputs.path }}
-        run: python scripts/inspect_departure.py --path "$DEP_PATH"
+        run: python scripts/probe_gateway.py
