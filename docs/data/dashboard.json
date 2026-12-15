@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-15T20:35:52+09:00",
+    "generated_at": "2026-12-15T20:49:27+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,27 +9,27 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-15T18:33:11+09:00",
-      "elapsed_min": 122,
+      "last_success": "2026-12-15T20:47:18+09:00",
+      "elapsed_min": 2,
       "failures_24h": 29,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-14T23:00:00+09:00",
-      "elapsed_min": 1295,
+      "elapsed_min": 1309,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 117,
-      "delayed": 16,
-      "delay_rate_pct": 13.7,
-      "avg_delay_min": 1.7
+      "arrived": 142,
+      "delayed": 21,
+      "delay_rate_pct": 14.8,
+      "avg_delay_min": 2.7
     },
     "cumulative": {
-      "arrived": 19655,
-      "delayed": 2877,
+      "arrived": 19680,
+      "delayed": 2882,
       "delay_rate_pct": 14.6,
       "avg_delay_min": -0.0,
       "since": "2026-08-26"
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-15",
-      "arrived": 117,
-      "delay_rate_pct": 13.7,
+      "arrived": 142,
+      "delay_rate_pct": 14.8,
       "rain_mm": null
     }
   ],
@@ -236,43 +236,43 @@
     {
       "name": "상해항공",
       "iata": "FM",
-      "arrived": 108,
-      "delay_rate_pct": 30.6
+      "arrived": 109,
+      "delay_rate_pct": 30.3
     },
     {
       "name": "이스타항공",
       "iata": "ZE",
-      "arrived": 2275,
+      "arrived": 2278,
       "delay_rate_pct": 23.6
     },
     {
       "name": "진에어",
       "iata": "LJ",
-      "arrived": 1354,
-      "delay_rate_pct": 22.6
+      "arrived": 1357,
+      "delay_rate_pct": 22.5
     },
     {
       "name": "제주항공",
       "iata": "7C",
-      "arrived": 2985,
-      "delay_rate_pct": 21.2
+      "arrived": 2988,
+      "delay_rate_pct": 21.3
     },
     {
       "name": "파라타항공",
       "iata": "WE",
-      "arrived": 197,
-      "delay_rate_pct": 17.3
+      "arrived": 198,
+      "delay_rate_pct": 17.7
     },
     {
       "name": "트리니티항공",
       "iata": "TW",
-      "arrived": 1953,
+      "arrived": 1954,
       "delay_rate_pct": 12.7
     },
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 4061,
+      "arrived": 4069,
       "delay_rate_pct": 12.5
     },
     {
@@ -284,7 +284,7 @@
     {
       "name": "아시아나항공",
       "iata": "OZ",
-      "arrived": 2587,
+      "arrived": 2589,
       "delay_rate_pct": 9.2
     },
     {
@@ -296,7 +296,7 @@
     {
       "name": "에어부산",
       "iata": "BX",
-      "arrived": 1415,
+      "arrived": 1418,
       "delay_rate_pct": 8.1
     },
     {
@@ -406,18 +406,18 @@
     },
     {
       "hour": 18,
-      "arrived": 1720,
-      "delay_rate_pct": 21.4
+      "arrived": 1729,
+      "delay_rate_pct": 21.5
     },
     {
       "hour": 19,
-      "arrived": 1070,
-      "delay_rate_pct": 22.0
+      "arrived": 1080,
+      "delay_rate_pct": 21.9
     },
     {
       "hour": 20,
-      "arrived": 766,
-      "delay_rate_pct": 16.8
+      "arrived": 772,
+      "delay_rate_pct": 16.7
     },
     {
       "hour": 21,
