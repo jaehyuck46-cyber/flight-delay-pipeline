@@ -19,9 +19,10 @@ permissions:
 jobs:
   inspect:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 14
     env:
       PYTHONUTF8: "1"
+      PYTHONUNBUFFERED: "1"
     steps:
       - name: 코드 내려받기
         uses: actions/checkout@v6
@@ -35,4 +36,4 @@ jobs:
         env:
           KAC_SERVICE_KEY: ${{ secrets.KAC_SERVICE_KEY }}
           DEP_PATH: ${{ inputs.path }}
-        run: python scripts/inspect_departure.py --path "$DEP_PATH"
+        run: python scripts/probe_live.py
