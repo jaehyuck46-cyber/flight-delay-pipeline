@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-16T01:06:05+09:00",
+    "generated_at": "2026-12-16T01:33:14+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,14 +9,14 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-16T00:03:27+09:00",
-      "elapsed_min": 62,
+      "last_success": "2026-12-16T01:32:01+09:00",
+      "elapsed_min": 1,
       "failures_24h": 28,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-15T09:00:00+09:00",
-      "elapsed_min": 966,
+      "elapsed_min": 993,
       "status": "ok"
     }
   },
