@@ -63,16 +63,17 @@ def _retryable_http(e):
     return e.code >= 500 or e.code == 429
 
 
-def get_text(url, label, deadline=None, headers=None):
+def get_text(url, label, deadline=None, headers=None, max_attempts=MAX_ATTEMPTS):
     """url을 GET해서 본문(str)을 돌려준다. 규칙은 파일 맨 위 설명 참고.
 
     label: 로그에 찍을 이름 (예: "arrivals page 3"). URL은 찍지 않는다.
     deadline: Deadline 또는 None. 예산이 모자라면 마지막 에러를 그대로 던진다.
+    max_attempts: 최대 시도 횟수. collect.py는 1로 부르고, 실패한 페이지를 직접 나중에 다시 받는다.
     """
     deadline = deadline or Deadline(None)
     req = urllib.request.Request(url, headers=headers or {"User-Agent": "Mozilla/5.0"})
 
-    for attempt in range(1, MAX_ATTEMPTS + 1):
+    for attempt in range(1, max_attempts + 1):
         if attempt == 1 and deadline.left() < ATTEMPT_MAX_SEC:
             raise TimeoutError(label + ": 시간 예산을 다 써서 호출하지 않음")
         try:
@@ -87,7 +88,7 @@ def get_text(url, label, deadline=None, headers=None):
 
         print("[retry] " + label + " attempt " + str(attempt) + " failed: "
               + type(err).__name__ + ": " + str(err))
-        if attempt == MAX_ATTEMPTS:
+        if attempt == max_attempts:
             raise err
         wait = BACKOFF_SEC[attempt - 1] * random.uniform(1 - JITTER, 1 + JITTER)
         if deadline.left() < wait + ATTEMPT_MAX_SEC:

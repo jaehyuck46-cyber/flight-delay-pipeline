@@ -41,12 +41,16 @@ GitHub Actions가 30분마다 항공편·날씨·항공기 위치를 수집해 `
 
 ## 수집 스크립트의 재시도 로직
 
-`collect.py`·`weather.py`·`track.py`는 같은 패턴을 쓴다: 최대 3회 시도, 실패 시 `attempt * 3`초(3초→6초) 대기,
-`except (urllib.error.URLError, TimeoutError)`로 잡는다. `URLError`는 '연결' 단계 실패만 잡고,
-응답을 '읽다가' 나는 타임아웃은 `TimeoutError`(`socket.timeout`과 같은 클래스)로 따로 나기 때문에 둘 다 잡아야 한다.
-(`track.py`는 `HTTPError`를 먼저 잡아 429 등 상태 코드를 출력한다. `HTTPError`는 `URLError`의 자식이다.)
+공공데이터포털 호출은 `net.py`의 `get_text()`를 쓴다. 연결 10초·읽기 30초 타임아웃이고, 끊김·타임아웃·5xx·429만 재시도한다.
 
-- **`collect.py`·`track.py`는 실패를 `collection_log`에 남긴다.** 받아오기 단계가 재시도 3회 끝에도 실패하면
+- **`weather.py`**: `get_text()`가 같은 요청을 5→15→45초 쉬며 최대 4번 시도한다.
+- **`collect.py`**: 페이지가 21개라 방식이 다르다. 실패한 페이지는 줄 맨 뒤로 보내고 다음 페이지부터 받는다
+  (연속 실패 때만 2→5→15→45초, 5번 연속이면 중단). 방향당 예산은 240초다.
+  시간 안에 다 못 받으면 **받은 페이지만 부분 저장**한다. 이때 DB에 이미 있는 편만 갱신하고,
+  `success=0` + `부분 저장 20/21쪽…`으로 남기며 exit 1이다.
+- **`track.py`**: 자체 재시도(3회, 3초→6초). `HTTPError`를 먼저 잡아 429 등 상태 코드를 출력한다.
+
+- **`collect.py`·`track.py`는 실패를 `collection_log`에 남긴다.** 받아오기 단계가 끝내 실패하면
   `log_failure()`가 `success=0`과 에러 메시지를 넣고 `sys.exit(1)`로 끝나서 Actions 단계도 빨간불로 남는다.
   `collection_log.airport` 칸으로 출처를 가른다: `GMP` = `collect.py`(항공편, 성공·실패 모두), `ADSB` = `track.py`(실패만).
   `brief.py`·`export_dashboard.py`의 수집 상태 집계는 `airport = 'GMP'`(`FLIGHT_LOG_SOURCE`)만 보고,
