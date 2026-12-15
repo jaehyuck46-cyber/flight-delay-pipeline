@@ -22,7 +22,7 @@ from pathlib import Path
 from db import get_connection, init_db
 from net import Deadline, get_text
 
-COLLECT_BUDGET_SEC = 45
+COLLECT_BUDGET_SEC = 75
 
 # .env 파일에서 API 키를 읽어온다 (collect.py 와 동일한 방식)
 try:
@@ -78,7 +78,7 @@ def fetch_asos(start_dt, end_dt, stn=SEOUL_STN, budget_sec=None):
             f"&endDt={end_dt}&endHh=23"
             f"&stnIds={stn}"
         )
-        # 연결·읽기 타임아웃, 5·15·45초 백오프, 시간 예산은 net.get_text가 처리한다 (collect.py와 같은 규칙).
+        # 연결·읽기 타임아웃, 1·5·15초 백오프, 시간 예산은 net.get_text가 처리한다 (collect.py와 같은 규칙).
         text = get_text(url, "asos page " + str(page), deadline)
 
         data = json.loads(text)
@@ -214,7 +214,9 @@ def collect():
     """기본 실행: 어제 하루치를 수집해 저장한다."""
     init_db()
     y = yesterday()
-    # 30분마다 도는 수집 회차 안에서는 45초까지만 쓴다 (평소 1초 안팎). backfill은 제한 없음.
+    # 30분마다 도는 수집 회차 안에서는 75초까지만 쓴다 (평소 1초 안팎). backfill은 제한 없음.
+    # 45초였을 때는 첫 호출이 10초 만에 끊기면 '1초 + 다음 시도 40초'를 넣을 예산이 없어서
+    # 재시도 없이 실패했다 (12/14 4회). 75초면 끊긴 뒤 한 번 더 시도할 수 있다.
     items = fetch_asos(y, y, budget_sec=COLLECT_BUDGET_SEC)
     rows = parse_rows(items, SEOUL_STN)
     save_many(rows)
