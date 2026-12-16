@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PYTHONUTF8: "1"
+      # 출력 버퍼링을 끈다. 켜져 있으면 로그 줄이 스크립트 끝에 한꺼번에 찍혀서 모든 줄의 시각이 같아진다.
+      PYTHONUNBUFFERED: "1"
     steps:
       - name: 코드 내려받기
         uses: actions/checkout@v6
@@ -32,18 +34,19 @@ jobs:
         run: pip install requests python-dotenv
 
       # ── 수집 3종 — 서로 독립. 앞이 실패해도 뒤는 그대로 실행됨 ──
-      # timeout-minutes는 최후의 안전장치. 평소엔 net.py의 시간 예산(항공편 200초×2, 날씨 45초)에서 먼저 끝난다.
-      # 한 회차가 최악이어도 10분 안에 끝나서 다음 30분 회차와 겹치지 않게 하려는 값.
+      # timeout-minutes는 최후의 안전장치. 평소엔 시간 예산(항공편 330초×2, 날씨 75초)에서 먼저 끝난다.
+      # 한 회차가 최악이어도 15분 안에 끝나서 다음 30분 회차와 겹치지 않게 하려는 값.
+      # collect.py는 회차 하나가 실패해도 바로 빨간불로 끝내지 않는다 (3시간 넘게 전체 성공이 없을 때만 exit 1).
       - name: 데이터 수집 실행
         if: always()
-        timeout-minutes: 7
+        timeout-minutes: 12
         env:
           KAC_SERVICE_KEY: ${{ secrets.KAC_SERVICE_KEY }}
         run: python collect.py
 
       - name: 날씨 수집 실행
         if: always()
-        timeout-minutes: 1
+        timeout-minutes: 2
         env:
           KMA_SERVICE_KEY: ${{ secrets.KMA_SERVICE_KEY }}
         run: python weather.py
