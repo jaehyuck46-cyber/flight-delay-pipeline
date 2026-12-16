@@ -23,6 +23,7 @@ from db import get_connection, init_db
 from net import Deadline, get_text
 
 COLLECT_BUDGET_SEC = 75
+WEATHER_GRACE_HOURS = 3   # 00~03시(KST)에 실패하면 경고만, 그 뒤엔 실패 처리
 
 # .env 파일에서 API 키를 읽어온다 (collect.py 와 동일한 방식)
 try:
@@ -214,10 +215,24 @@ def collect():
     """기본 실행: 어제 하루치를 수집해 저장한다."""
     init_db()
     y = yesterday()
+    # 어제 치는 하루에 한 번만 받으면 된다. 이미 24개가 있으면 API를 부르지 않는다.
+    # (12/16: 30분마다 같은 날을 다시 받다가 게이트웨이 끊김에 걸려 회차가 빨간불이 됐다)
+    if count_saved(y) >= 24:
+        print("[collect] " + y + " 날씨 24개 이미 있음 -> 건너뜀")
+        return
     # 30분마다 도는 수집 회차 안에서는 75초까지만 쓴다 (평소 1초 안팎). backfill은 제한 없음.
     # 45초였을 때는 첫 호출이 10초 만에 끊기면 '1초 + 다음 시도 40초'를 넣을 예산이 없어서
     # 재시도 없이 실패했다 (12/14 4회). 75초면 끊긴 뒤 한 번 더 시도할 수 있다.
-    items = fetch_asos(y, y, budget_sec=COLLECT_BUDGET_SEC)
+    try:
+        items = fetch_asos(y, y, budget_sec=COLLECT_BUDGET_SEC)
+    except Exception as e:
+        # 자정 직후 3시간(00~03시 KST)은 다음 회차가 다시 받으면 되니 경고만 남긴다.
+        # 그 뒤에도 어제 치가 없으면 빨간불(실패 메일)로 알린다.
+        if datetime.now(KST).hour < WEATHER_GRACE_HOURS:
+            print("::warning::날씨 수집 실패 (" + type(e).__name__ + "). 자정 뒤 "
+                  + str(WEATHER_GRACE_HOURS) + "시간 안이라 다음 회차에 다시 받음")
+            return
+        raise
     rows = parse_rows(items, SEOUL_STN)
     save_many(rows)
 
