@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-18T13:06:10+09:00",
+    "generated_at": "2026-12-18T13:33:58+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,26 +9,26 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-18T13:03:13+09:00",
-      "elapsed_min": 2,
+      "last_success": "2026-12-18T13:32:27+09:00",
+      "elapsed_min": 1,
       "failures_24h": 6,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-17T23:00:00+09:00",
-      "elapsed_min": 846,
+      "elapsed_min": 873,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 57,
+      "arrived": 64,
       "delayed": 3,
-      "delay_rate_pct": 5.3,
-      "avg_delay_min": -5.7
+      "delay_rate_pct": 4.7,
+      "avg_delay_min": -5.1
     },
     "cumulative": {
-      "arrived": 20108,
+      "arrived": 20115,
       "delayed": 2951,
       "delay_rate_pct": 14.7,
       "avg_delay_min": 0.0,
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-18",
-      "arrived": 57,
-      "delay_rate_pct": 5.3,
+      "arrived": 64,
+      "delay_rate_pct": 4.7,
       "rain_mm": null
     }
   ],
@@ -236,13 +236,13 @@
     {
       "name": "에어서울",
       "iata": "RS",
-      "arrived": 390,
-      "delay_rate_pct": 30.5
+      "arrived": 391,
+      "delay_rate_pct": 30.4
     },
     {
       "name": "이스타항공",
       "iata": "ZE",
-      "arrived": 2328,
+      "arrived": 2329,
       "delay_rate_pct": 23.2
     },
     {
@@ -266,13 +266,13 @@
     {
       "name": "트리니티항공",
       "iata": "TW",
-      "arrived": 1996,
+      "arrived": 1998,
       "delay_rate_pct": 13.1
     },
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 4188,
+      "arrived": 4191,
       "delay_rate_pct": 12.7
     },
     {
@@ -381,7 +381,7 @@
     },
     {
       "hour": 13,
-      "arrived": 1499,
+      "arrived": 1506,
       "delay_rate_pct": 16.1
     },
     {
