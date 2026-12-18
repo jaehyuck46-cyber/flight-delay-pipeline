@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-18T13:33:58+09:00",
+    "generated_at": "2026-12-18T14:04:46+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,27 +9,27 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-18T13:32:27+09:00",
-      "elapsed_min": 1,
+      "last_success": "2026-12-18T14:02:36+09:00",
+      "elapsed_min": 2,
       "failures_24h": 6,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-17T23:00:00+09:00",
-      "elapsed_min": 873,
+      "elapsed_min": 904,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 64,
-      "delayed": 3,
-      "delay_rate_pct": 4.7,
-      "avg_delay_min": -5.1
+      "arrived": 68,
+      "delayed": 4,
+      "delay_rate_pct": 5.9,
+      "avg_delay_min": -4.5
     },
     "cumulative": {
-      "arrived": 20115,
-      "delayed": 2951,
+      "arrived": 20119,
+      "delayed": 2952,
       "delay_rate_pct": 14.7,
       "avg_delay_min": 0.0,
       "since": "2026-08-26"
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-18",
-      "arrived": 64,
-      "delay_rate_pct": 4.7,
+      "arrived": 68,
+      "delay_rate_pct": 5.9,
       "rain_mm": null
     }
   ],
@@ -248,13 +248,13 @@
     {
       "name": "진에어",
       "iata": "LJ",
-      "arrived": 1387,
+      "arrived": 1388,
       "delay_rate_pct": 22.8
     },
     {
       "name": "제주항공",
       "iata": "7C",
-      "arrived": 3054,
+      "arrived": 3056,
       "delay_rate_pct": 21.1
     },
     {
@@ -296,7 +296,7 @@
     {
       "name": "에어부산",
       "iata": "BX",
-      "arrived": 1446,
+      "arrived": 1447,
       "delay_rate_pct": 8.1
     },
     {
@@ -381,7 +381,7 @@
     },
     {
       "hour": 13,
-      "arrived": 1506,
+      "arrived": 1510,
       "delay_rate_pct": 16.1
     },
     {
