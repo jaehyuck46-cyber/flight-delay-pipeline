@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-18T08:35:42+09:00",
+    "generated_at": "2026-12-18T09:05:17+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,26 +9,26 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-18T08:33:10+09:00",
+      "last_success": "2026-12-18T09:03:12+09:00",
       "elapsed_min": 2,
       "failures_24h": 7,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-17T23:00:00+09:00",
-      "elapsed_min": 575,
+      "elapsed_min": 605,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 7,
+      "arrived": 11,
       "delayed": 0,
       "delay_rate_pct": 0.0,
-      "avg_delay_min": -8.6
+      "avg_delay_min": -8.9
     },
     "cumulative": {
-      "arrived": 20058,
+      "arrived": 20062,
       "delayed": 2948,
       "delay_rate_pct": 14.7,
       "avg_delay_min": 0.0,
@@ -221,7 +221,7 @@
     },
     {
       "date": "2026-12-18",
-      "arrived": 7,
+      "arrived": 11,
       "delay_rate_pct": 0.0,
       "rain_mm": null
     }
@@ -242,13 +242,13 @@
     {
       "name": "이스타항공",
       "iata": "ZE",
-      "arrived": 2322,
-      "delay_rate_pct": 23.3
+      "arrived": 2323,
+      "delay_rate_pct": 23.2
     },
     {
       "name": "진에어",
       "iata": "LJ",
-      "arrived": 1384,
+      "arrived": 1385,
       "delay_rate_pct": 22.8
     },
     {
@@ -266,13 +266,13 @@
     {
       "name": "트리니티항공",
       "iata": "TW",
-      "arrived": 1991,
+      "arrived": 1992,
       "delay_rate_pct": 13.1
     },
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 4175,
+      "arrived": 4176,
       "delay_rate_pct": 12.7
     },
     {
@@ -356,13 +356,13 @@
     },
     {
       "hour": 8,
-      "arrived": 725,
+      "arrived": 727,
       "delay_rate_pct": 5.0
     },
     {
       "hour": 9,
-      "arrived": 1033,
-      "delay_rate_pct": 4.4
+      "arrived": 1035,
+      "delay_rate_pct": 4.3
     },
     {
       "hour": 10,
