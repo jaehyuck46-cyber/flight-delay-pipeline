@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-19T20:05:15+09:00",
+    "generated_at": "2026-12-19T20:35:21+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,27 +9,27 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-19T20:02:57+09:00",
+      "last_success": "2026-12-19T20:32:58+09:00",
       "elapsed_min": 2,
-      "failures_24h": 12,
+      "failures_24h": 11,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-18T23:00:00+09:00",
-      "elapsed_min": 1265,
+      "elapsed_min": 1295,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 133,
-      "delayed": 16,
-      "delay_rate_pct": 12.0,
-      "avg_delay_min": -2.2
+      "arrived": 137,
+      "delayed": 17,
+      "delay_rate_pct": 12.4,
+      "avg_delay_min": -1.9
     },
     "cumulative": {
-      "arrived": 20362,
-      "delayed": 2987,
+      "arrived": 20366,
+      "delayed": 2988,
       "delay_rate_pct": 14.7,
       "avg_delay_min": 0.0,
       "since": "2026-08-26"
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-19",
-      "arrived": 133,
-      "delay_rate_pct": 12.0,
+      "arrived": 137,
+      "delay_rate_pct": 12.4,
       "rain_mm": null
     }
   ],
@@ -242,13 +242,13 @@
     {
       "name": "이스타항공",
       "iata": "ZE",
-      "arrived": 2360,
+      "arrived": 2361,
       "delay_rate_pct": 23.0
     },
     {
       "name": "진에어",
       "iata": "LJ",
-      "arrived": 1405,
+      "arrived": 1406,
       "delay_rate_pct": 22.9
     },
     {
@@ -266,7 +266,7 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 4275,
+      "arrived": 4277,
       "delay_rate_pct": 13.0
     },
     {
@@ -411,12 +411,12 @@
     },
     {
       "hour": 19,
-      "arrived": 1119,
-      "delay_rate_pct": 21.8
+      "arrived": 1121,
+      "delay_rate_pct": 21.9
     },
     {
       "hour": 20,
-      "arrived": 793,
+      "arrived": 795,
       "delay_rate_pct": 16.6
     },
     {
