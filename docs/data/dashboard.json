@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-21T07:34:39+09:00",
+    "generated_at": "2026-12-21T08:05:52+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,26 +9,26 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-21T07:32:44+09:00",
-      "elapsed_min": 1,
-      "failures_24h": 13,
+      "last_success": "2026-12-21T08:03:13+09:00",
+      "elapsed_min": 2,
+      "failures_24h": 12,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-20T23:00:00+09:00",
-      "elapsed_min": 514,
+      "elapsed_min": 545,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 0,
+      "arrived": 2,
       "delayed": 0,
-      "delay_rate_pct": null,
-      "avg_delay_min": null
+      "delay_rate_pct": 0.0,
+      "avg_delay_min": -13.5
     },
     "cumulative": {
-      "arrived": 20584,
+      "arrived": 20586,
       "delayed": 3033,
       "delay_rate_pct": 14.7,
       "avg_delay_min": 0.0,
@@ -45,12 +45,6 @@
     "visibility_m": 22000
   },
   "daily_trend": [
-    {
-      "date": "2026-11-21",
-      "arrived": 176,
-      "delay_rate_pct": 10.2,
-      "rain_mm": 0.0
-    },
     {
       "date": "2026-11-22",
       "arrived": 175,
@@ -224,6 +218,12 @@
       "arrived": 179,
       "delay_rate_pct": 17.9,
       "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-21",
+      "arrived": 2,
+      "delay_rate_pct": 0.0,
+      "rain_mm": null
     }
   ],
   "by_airline": [
@@ -266,7 +266,7 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 4355,
+      "arrived": 4357,
       "delay_rate_pct": 13.2
     },
     {
@@ -351,7 +351,7 @@
   "by_hour": [
     {
       "hour": 7,
-      "arrived": 282,
+      "arrived": 284,
       "delay_rate_pct": 0.7
     },
     {
