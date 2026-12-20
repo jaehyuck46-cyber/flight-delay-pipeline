@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-20T23:27:44+09:00",
+    "generated_at": "2026-12-20T23:34:29+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,27 +9,27 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-20T22:32:37+09:00",
-      "elapsed_min": 55,
+      "last_success": "2026-12-20T23:32:28+09:00",
+      "elapsed_min": 2,
       "failures_24h": 12,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-19T23:00:00+09:00",
-      "elapsed_min": 1467,
+      "elapsed_min": 1474,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 168,
-      "delayed": 28,
-      "delay_rate_pct": 16.7,
-      "avg_delay_min": -1.4
+      "arrived": 179,
+      "delayed": 32,
+      "delay_rate_pct": 17.9,
+      "avg_delay_min": -0.3
     },
     "cumulative": {
-      "arrived": 20573,
-      "delayed": 3029,
+      "arrived": 20584,
+      "delayed": 3033,
       "delay_rate_pct": 14.7,
       "avg_delay_min": 0.0,
       "since": "2026-08-26"
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-20",
-      "arrived": 168,
-      "delay_rate_pct": 16.7,
+      "arrived": 179,
+      "delay_rate_pct": 17.9,
       "rain_mm": null
     }
   ],
@@ -242,19 +242,19 @@
     {
       "name": "진에어",
       "iata": "LJ",
-      "arrived": 1417,
-      "delay_rate_pct": 23.1
+      "arrived": 1419,
+      "delay_rate_pct": 23.3
     },
     {
       "name": "이스타항공",
       "iata": "ZE",
-      "arrived": 2385,
+      "arrived": 2388,
       "delay_rate_pct": 22.9
     },
     {
       "name": "제주항공",
       "iata": "7C",
-      "arrived": 3121,
+      "arrived": 3122,
       "delay_rate_pct": 20.8
     },
     {
@@ -266,7 +266,7 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 4351,
+      "arrived": 4355,
       "delay_rate_pct": 13.2
     },
     {
@@ -314,8 +314,8 @@
     {
       "name": "전일본공수",
       "iata": "NH",
-      "arrived": 352,
-      "delay_rate_pct": 4.3
+      "arrived": 353,
+      "delay_rate_pct": 4.2
     },
     {
       "name": "섬에어",
@@ -421,13 +421,13 @@
     },
     {
       "hour": 21,
-      "arrived": 1730,
-      "delay_rate_pct": 13.5
+      "arrived": 1731,
+      "delay_rate_pct": 13.6
     },
     {
       "hour": 22,
-      "arrived": 2101,
-      "delay_rate_pct": 17.5
+      "arrived": 2111,
+      "delay_rate_pct": 17.6
     }
   ],
   "weather_effect": {
