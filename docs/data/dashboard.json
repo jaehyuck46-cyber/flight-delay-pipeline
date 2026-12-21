@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-21T22:34:09+09:00",
+    "generated_at": "2026-12-21T23:05:48+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,27 +9,27 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-21T22:32:28+09:00",
-      "elapsed_min": 1,
-      "failures_24h": 19,
+      "last_success": "2026-12-21T23:02:56+09:00",
+      "elapsed_min": 2,
+      "failures_24h": 18,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-20T23:00:00+09:00",
-      "elapsed_min": 1414,
+      "elapsed_min": 1445,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 165,
-      "delayed": 35,
-      "delay_rate_pct": 21.2,
-      "avg_delay_min": 3.7
+      "arrived": 175,
+      "delayed": 41,
+      "delay_rate_pct": 23.4,
+      "avg_delay_min": 4.7
     },
     "cumulative": {
-      "arrived": 20749,
-      "delayed": 3068,
+      "arrived": 20759,
+      "delayed": 3074,
       "delay_rate_pct": 14.8,
       "avg_delay_min": 0.1,
       "since": "2026-08-26"
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-21",
-      "arrived": 165,
-      "delay_rate_pct": 21.2,
+      "arrived": 175,
+      "delay_rate_pct": 23.4,
       "rain_mm": null
     }
   ],
@@ -242,19 +242,19 @@
     {
       "name": "진에어",
       "iata": "LJ",
-      "arrived": 1429,
-      "delay_rate_pct": 23.6
+      "arrived": 1431,
+      "delay_rate_pct": 23.7
     },
     {
       "name": "이스타항공",
       "iata": "ZE",
-      "arrived": 2407,
+      "arrived": 2410,
       "delay_rate_pct": 22.8
     },
     {
       "name": "제주항공",
       "iata": "7C",
-      "arrived": 3146,
+      "arrived": 3147,
       "delay_rate_pct": 20.8
     },
     {
@@ -266,8 +266,8 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 4412,
-      "delay_rate_pct": 13.3
+      "arrived": 4416,
+      "delay_rate_pct": 13.4
     },
     {
       "name": "트리니티항공",
@@ -421,13 +421,13 @@
     },
     {
       "hour": 21,
-      "arrived": 1744,
-      "delay_rate_pct": 13.6
+      "arrived": 1746,
+      "delay_rate_pct": 13.7
     },
     {
       "hour": 22,
-      "arrived": 2120,
-      "delay_rate_pct": 17.5
+      "arrived": 2128,
+      "delay_rate_pct": 17.6
     }
   ],
   "weather_effect": {
