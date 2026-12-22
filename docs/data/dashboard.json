@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-22T09:05:01+09:00",
+    "generated_at": "2026-12-22T09:30:37+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,26 +9,26 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-22T09:02:59+09:00",
+      "last_success": "2026-12-22T09:28:36+09:00",
       "elapsed_min": 2,
       "failures_24h": 18,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-21T23:00:00+09:00",
-      "elapsed_min": 605,
+      "elapsed_min": 630,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 9,
+      "arrived": 12,
       "delayed": 2,
-      "delay_rate_pct": 22.2,
-      "avg_delay_min": 2.0
+      "delay_rate_pct": 16.7,
+      "avg_delay_min": 2.1
     },
     "cumulative": {
-      "arrived": 20768,
+      "arrived": 20771,
       "delayed": 3076,
       "delay_rate_pct": 14.8,
       "avg_delay_min": 0.1,
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-22",
-      "arrived": 9,
-      "delay_rate_pct": 22.2,
+      "arrived": 12,
+      "delay_rate_pct": 16.7,
       "rain_mm": null
     }
   ],
@@ -248,7 +248,7 @@
     {
       "name": "이스타항공",
       "iata": "ZE",
-      "arrived": 2411,
+      "arrived": 2412,
       "delay_rate_pct": 22.8
     },
     {
@@ -272,7 +272,7 @@
     {
       "name": "트리니티항공",
       "iata": "TW",
-      "arrived": 2057,
+      "arrived": 2059,
       "delay_rate_pct": 12.9
     },
     {
@@ -361,7 +361,7 @@
     },
     {
       "hour": 9,
-      "arrived": 1065,
+      "arrived": 1068,
       "delay_rate_pct": 4.2
     },
     {
