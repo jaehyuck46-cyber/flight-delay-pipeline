@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-23T04:04:12+09:00",
+    "generated_at": "2026-12-23T04:35:36+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,14 +9,14 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-23T04:02:27+09:00",
-      "elapsed_min": 1,
+      "last_success": "2026-12-23T04:32:55+09:00",
+      "elapsed_min": 2,
       "failures_24h": 13,
       "status": "ok"
     },
     "weather": {
-      "last_obs": "2026-12-22T09:00:00+09:00",
-      "elapsed_min": 1144,
+      "last_obs": "2026-12-22T23:00:00+09:00",
+      "elapsed_min": 335,
       "status": "ok"
     }
   },
@@ -36,13 +36,13 @@
     }
   },
   "latest_weather": {
-    "obs_time": "2026-12-22T09:00:00+09:00",
-    "temp_c": 0.8,
+    "obs_time": "2026-12-22T23:00:00+09:00",
+    "temp_c": 3.5,
     "rain_mm": 0.0,
-    "wind_ms": 2.2,
-    "humidity_pct": 78,
+    "wind_ms": 1.6,
+    "humidity_pct": 62,
     "cloud_0_10": 7,
-    "visibility_m": 8910
+    "visibility_m": 12580
   },
   "daily_trend": [
     {
@@ -437,11 +437,11 @@
       "avg_delay_min": 6.7
     },
     "clear": {
-      "flights": 19584,
+      "flights": 19754,
       "delay_rate_pct": 14.4,
       "avg_delay_min": -0.2
     },
-    "p_value": 2.3e-17,
+    "p_value": 3e-17,
     "rain_days": 24
   }
 }
