@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-24T19:33:55+09:00",
+    "generated_at": "2026-12-24T20:04:36+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,27 +9,27 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-24T19:32:28+09:00",
-      "elapsed_min": 1,
-      "failures_24h": 4,
+      "last_success": "2026-12-24T20:02:29+09:00",
+      "elapsed_min": 2,
+      "failures_24h": 3,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-23T23:00:00+09:00",
-      "elapsed_min": 1233,
+      "elapsed_min": 1264,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 132,
-      "delayed": 26,
+      "arrived": 137,
+      "delayed": 27,
       "delay_rate_pct": 19.7,
-      "avg_delay_min": 7.2
+      "avg_delay_min": 7.1
     },
     "cumulative": {
-      "arrived": 21246,
-      "delayed": 3164,
+      "arrived": 21251,
+      "delayed": 3165,
       "delay_rate_pct": 14.9,
       "avg_delay_min": 0.2,
       "since": "2026-08-26"
@@ -221,7 +221,7 @@
     },
     {
       "date": "2026-12-24",
-      "arrived": 132,
+      "arrived": 137,
       "delay_rate_pct": 19.7,
       "rain_mm": null
     }
@@ -230,8 +230,8 @@
     {
       "name": "상해항공",
       "iata": "FM",
-      "arrived": 117,
-      "delay_rate_pct": 31.6
+      "arrived": 118,
+      "delay_rate_pct": 31.4
     },
     {
       "name": "에어서울",
@@ -254,7 +254,7 @@
     {
       "name": "제주항공",
       "iata": "7C",
-      "arrived": 3215,
+      "arrived": 3217,
       "delay_rate_pct": 20.7
     },
     {
@@ -266,7 +266,7 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 4582,
+      "arrived": 4583,
       "delay_rate_pct": 13.6
     },
     {
@@ -290,8 +290,8 @@
     {
       "name": "타이거에어 타이완",
       "iata": "IT",
-      "arrived": 67,
-      "delay_rate_pct": 9.0
+      "arrived": 68,
+      "delay_rate_pct": 8.8
     },
     {
       "name": "에어부산",
@@ -411,7 +411,7 @@
     },
     {
       "hour": 19,
-      "arrived": 1168,
+      "arrived": 1173,
       "delay_rate_pct": 22.3
     },
     {
