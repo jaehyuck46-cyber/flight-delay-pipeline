@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-24T17:35:10+09:00",
+    "generated_at": "2026-12-24T17:48:11+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,26 +9,26 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-24T17:32:50+09:00",
-      "elapsed_min": 2,
+      "last_success": "2026-12-24T17:47:06+09:00",
+      "elapsed_min": 1,
       "failures_24h": 4,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-23T23:00:00+09:00",
-      "elapsed_min": 1115,
+      "elapsed_min": 1128,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 105,
+      "arrived": 108,
       "delayed": 18,
-      "delay_rate_pct": 17.1,
-      "avg_delay_min": 6.7
+      "delay_rate_pct": 16.7,
+      "avg_delay_min": 6.3
     },
     "cumulative": {
-      "arrived": 21219,
+      "arrived": 21222,
       "delayed": 3156,
       "delay_rate_pct": 14.9,
       "avg_delay_min": 0.2,
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-24",
-      "arrived": 105,
-      "delay_rate_pct": 17.1,
+      "arrived": 108,
+      "delay_rate_pct": 16.7,
       "rain_mm": null
     }
   ],
@@ -266,13 +266,13 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 4574,
+      "arrived": 4575,
       "delay_rate_pct": 13.6
     },
     {
       "name": "트리니티항공",
       "iata": "TW",
-      "arrived": 2103,
+      "arrived": 2104,
       "delay_rate_pct": 13.0
     },
     {
@@ -320,7 +320,7 @@
     {
       "name": "섬에어",
       "iata": "XU",
-      "arrived": 468,
+      "arrived": 469,
       "delay_rate_pct": 2.6
     },
     {
@@ -401,12 +401,12 @@
     },
     {
       "hour": 17,
-      "arrived": 1526,
-      "delay_rate_pct": 19.3
+      "arrived": 1528,
+      "delay_rate_pct": 19.2
     },
     {
       "hour": 18,
-      "arrived": 1848,
+      "arrived": 1849,
       "delay_rate_pct": 21.5
     },
     {
