@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-24T09:05:19+09:00",
+    "generated_at": "2026-12-24T09:34:38+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,26 +9,26 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-24T09:03:07+09:00",
-      "elapsed_min": 2,
+      "last_success": "2026-12-24T09:32:40+09:00",
+      "elapsed_min": 1,
       "failures_24h": 4,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-23T23:00:00+09:00",
-      "elapsed_min": 605,
+      "elapsed_min": 634,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 9,
+      "arrived": 12,
       "delayed": 0,
       "delay_rate_pct": 0.0,
-      "avg_delay_min": -11.1
+      "avg_delay_min": -12.0
     },
     "cumulative": {
-      "arrived": 21123,
+      "arrived": 21126,
       "delayed": 3138,
       "delay_rate_pct": 14.9,
       "avg_delay_min": 0.1,
@@ -221,7 +221,7 @@
     },
     {
       "date": "2026-12-24",
-      "arrived": 9,
+      "arrived": 12,
       "delay_rate_pct": 0.0,
       "rain_mm": null
     }
@@ -236,7 +236,7 @@
     {
       "name": "에어서울",
       "iata": "RS",
-      "arrived": 411,
+      "arrived": 412,
       "delay_rate_pct": 31.1
     },
     {
@@ -254,7 +254,7 @@
     {
       "name": "제주항공",
       "iata": "7C",
-      "arrived": 3199,
+      "arrived": 3200,
       "delay_rate_pct": 20.7
     },
     {
@@ -272,7 +272,7 @@
     {
       "name": "트리니티항공",
       "iata": "TW",
-      "arrived": 2092,
+      "arrived": 2093,
       "delay_rate_pct": 13.0
     },
     {
@@ -361,7 +361,7 @@
     },
     {
       "hour": 9,
-      "arrived": 1081,
+      "arrived": 1084,
       "delay_rate_pct": 4.2
     },
     {
