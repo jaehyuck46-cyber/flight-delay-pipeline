@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-24T10:34:13+09:00",
+    "generated_at": "2026-12-24T10:55:57+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,28 +9,28 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-24T10:32:36+09:00",
-      "elapsed_min": 1,
+      "last_success": "2026-12-24T10:53:44+09:00",
+      "elapsed_min": 2,
       "failures_24h": 5,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-23T23:00:00+09:00",
-      "elapsed_min": 694,
+      "elapsed_min": 715,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 24,
+      "arrived": 28,
       "delayed": 1,
-      "delay_rate_pct": 4.2,
-      "avg_delay_min": -9.5
+      "delay_rate_pct": 3.6,
+      "avg_delay_min": -8.9
     },
     "cumulative": {
-      "arrived": 21138,
+      "arrived": 21142,
       "delayed": 3139,
-      "delay_rate_pct": 14.9,
+      "delay_rate_pct": 14.8,
       "avg_delay_min": 0.1,
       "since": "2026-08-26"
     }
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-24",
-      "arrived": 24,
-      "delay_rate_pct": 4.2,
+      "arrived": 28,
+      "delay_rate_pct": 3.6,
       "rain_mm": null
     }
   ],
@@ -248,7 +248,7 @@
     {
       "name": "이스타항공",
       "iata": "ZE",
-      "arrived": 2457,
+      "arrived": 2458,
       "delay_rate_pct": 22.6
     },
     {
@@ -266,7 +266,7 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 4547,
+      "arrived": 4548,
       "delay_rate_pct": 13.6
     },
     {
@@ -294,15 +294,15 @@
       "delay_rate_pct": 9.0
     },
     {
-      "name": "일본항공",
-      "iata": "JL",
-      "arrived": 364,
-      "delay_rate_pct": 8.2
-    },
-    {
       "name": "에어부산",
       "iata": "BX",
       "arrived": 1520,
+      "delay_rate_pct": 8.2
+    },
+    {
+      "name": "일본항공",
+      "iata": "JL",
+      "arrived": 365,
       "delay_rate_pct": 8.2
     },
     {
@@ -344,7 +344,7 @@
     {
       "name": "중화항공",
       "iata": "CI",
-      "arrived": 87,
+      "arrived": 88,
       "delay_rate_pct": 0.0
     }
   ],
@@ -366,12 +366,12 @@
     },
     {
       "hour": 10,
-      "arrived": 1490,
+      "arrived": 1493,
       "delay_rate_pct": 7.4
     },
     {
       "hour": 11,
-      "arrived": 1597,
+      "arrived": 1598,
       "delay_rate_pct": 9.3
     },
     {
