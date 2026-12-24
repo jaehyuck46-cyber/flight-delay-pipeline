@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-24T13:05:37+09:00",
+    "generated_at": "2026-12-24T13:35:26+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,27 +9,27 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-24T13:03:22+09:00",
+      "last_success": "2026-12-24T13:33:12+09:00",
       "elapsed_min": 2,
       "failures_24h": 4,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-23T23:00:00+09:00",
-      "elapsed_min": 845,
+      "elapsed_min": 875,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 53,
-      "delayed": 1,
-      "delay_rate_pct": 1.9,
-      "avg_delay_min": -7.1
+      "arrived": 61,
+      "delayed": 4,
+      "delay_rate_pct": 6.6,
+      "avg_delay_min": -2.1
     },
     "cumulative": {
-      "arrived": 21167,
-      "delayed": 3139,
+      "arrived": 21175,
+      "delayed": 3142,
       "delay_rate_pct": 14.8,
       "avg_delay_min": 0.1,
       "since": "2026-08-26"
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-24",
-      "arrived": 53,
-      "delay_rate_pct": 1.9,
+      "arrived": 61,
+      "delay_rate_pct": 6.6,
       "rain_mm": null
     }
   ],
@@ -236,8 +236,8 @@
     {
       "name": "에어서울",
       "iata": "RS",
-      "arrived": 412,
-      "delay_rate_pct": 31.1
+      "arrived": 413,
+      "delay_rate_pct": 31.0
     },
     {
       "name": "진에어",
@@ -248,7 +248,7 @@
     {
       "name": "이스타항공",
       "iata": "ZE",
-      "arrived": 2459,
+      "arrived": 2460,
       "delay_rate_pct": 22.6
     },
     {
@@ -266,13 +266,13 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 4556,
+      "arrived": 4559,
       "delay_rate_pct": 13.6
     },
     {
       "name": "트리니티항공",
       "iata": "TW",
-      "arrived": 2096,
+      "arrived": 2098,
       "delay_rate_pct": 13.0
     },
     {
@@ -302,7 +302,7 @@
     {
       "name": "에어부산",
       "iata": "BX",
-      "arrived": 1521,
+      "arrived": 1522,
       "delay_rate_pct": 8.2
     },
     {
@@ -371,8 +371,8 @@
     },
     {
       "hour": 11,
-      "arrived": 1609,
-      "delay_rate_pct": 9.2
+      "arrived": 1611,
+      "delay_rate_pct": 9.3
     },
     {
       "hour": 12,
@@ -381,7 +381,7 @@
     },
     {
       "hour": 13,
-      "arrived": 1579,
+      "arrived": 1585,
       "delay_rate_pct": 16.4
     },
     {
