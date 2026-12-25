@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-26T08:05:21+09:00",
+    "generated_at": "2026-12-26T08:35:19+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,26 +9,26 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-26T08:02:43+09:00",
+      "last_success": "2026-12-26T08:33:10+09:00",
       "elapsed_min": 2,
       "failures_24h": 10,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-25T23:00:00+09:00",
-      "elapsed_min": 545,
+      "elapsed_min": 575,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 0,
+      "arrived": 2,
       "delayed": 0,
-      "delay_rate_pct": null,
-      "avg_delay_min": null
+      "delay_rate_pct": 0.0,
+      "avg_delay_min": -0.5
     },
     "cumulative": {
-      "arrived": 21447,
+      "arrived": 21449,
       "delayed": 3213,
       "delay_rate_pct": 15.0,
       "avg_delay_min": 0.3,
@@ -45,12 +45,6 @@
     "visibility_m": 20910
   },
   "daily_trend": [
-    {
-      "date": "2026-11-26",
-      "arrived": 171,
-      "delay_rate_pct": 10.5,
-      "rain_mm": 0.0
-    },
     {
       "date": "2026-11-27",
       "arrived": 172,
@@ -224,6 +218,12 @@
       "arrived": 153,
       "delay_rate_pct": 22.9,
       "rain_mm": 0.0
+    },
+    {
+      "date": "2026-12-26",
+      "arrived": 2,
+      "delay_rate_pct": 0.0,
+      "rain_mm": null
     }
   ],
   "by_airline": [
@@ -254,7 +254,7 @@
     {
       "name": "제주항공",
       "iata": "7C",
-      "arrived": 3244,
+      "arrived": 3245,
       "delay_rate_pct": 20.7
     },
     {
@@ -302,7 +302,7 @@
     {
       "name": "에어부산",
       "iata": "BX",
-      "arrived": 1544,
+      "arrived": 1545,
       "delay_rate_pct": 8.2
     },
     {
@@ -356,7 +356,7 @@
     },
     {
       "hour": 8,
-      "arrived": 775,
+      "arrived": 777,
       "delay_rate_pct": 5.3
     },
     {
