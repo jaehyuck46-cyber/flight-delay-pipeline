@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-26T10:33:33+09:00",
+    "generated_at": "2026-12-26T10:49:56+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,26 +9,26 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-26T10:32:23+09:00",
-      "elapsed_min": 1,
+      "last_success": "2026-12-26T10:47:36+09:00",
+      "elapsed_min": 2,
       "failures_24h": 10,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-25T23:00:00+09:00",
-      "elapsed_min": 693,
+      "elapsed_min": 709,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 17,
+      "arrived": 20,
       "delayed": 1,
-      "delay_rate_pct": 5.9,
-      "avg_delay_min": -1.8
+      "delay_rate_pct": 5.0,
+      "avg_delay_min": -2.5
     },
     "cumulative": {
-      "arrived": 21464,
+      "arrived": 21467,
       "delayed": 3214,
       "delay_rate_pct": 15.0,
       "avg_delay_min": 0.2,
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-26",
-      "arrived": 17,
-      "delay_rate_pct": 5.9,
+      "arrived": 20,
+      "delay_rate_pct": 5.0,
       "rain_mm": null
     }
   ],
@@ -302,13 +302,13 @@
     {
       "name": "에어부산",
       "iata": "BX",
-      "arrived": 1545,
+      "arrived": 1546,
       "delay_rate_pct": 8.2
     },
     {
       "name": "피치항공",
       "iata": "MM",
-      "arrived": 733,
+      "arrived": 734,
       "delay_rate_pct": 5.2
     },
     {
@@ -344,7 +344,7 @@
     {
       "name": "중화항공",
       "iata": "CI",
-      "arrived": 89,
+      "arrived": 90,
       "delay_rate_pct": 0.0
     }
   ],
@@ -366,13 +366,13 @@
     },
     {
       "hour": 10,
-      "arrived": 1513,
+      "arrived": 1515,
       "delay_rate_pct": 7.5
     },
     {
       "hour": 11,
-      "arrived": 1625,
-      "delay_rate_pct": 9.4
+      "arrived": 1626,
+      "delay_rate_pct": 9.3
     },
     {
       "hour": 12,
