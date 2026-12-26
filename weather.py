@@ -23,7 +23,7 @@ from db import get_connection, init_db
 from net import Deadline, get_text
 
 COLLECT_BUDGET_SEC = 75
-WEATHER_GRACE_HOURS = 3   # 00~03시(KST)에 실패하면 경고만, 그 뒤엔 실패 처리
+WEATHER_GRACE_HOURS = 9   # 00~09시(KST)에 실패하면 경고만, 그 뒤엔 실패 처리
 
 # .env 파일에서 API 키를 읽어온다 (collect.py 와 동일한 방식)
 try:
@@ -226,7 +226,9 @@ def collect():
     try:
         items = fetch_asos(y, y, budget_sec=COLLECT_BUDGET_SEC)
     except Exception as e:
-        # 자정 직후 3시간(00~03시 KST)은 다음 회차가 다시 받으면 되니 경고만 남긴다.
+        # 자정 뒤 9시간(00~09시 KST)은 다음 회차가 다시 받으면 되니 경고만 남긴다.
+        # ASOS는 어제 치를 새벽에 조금씩 채워서 04시 30분 무렵에야 24개가 된다 (12/20: 02~03시 10개).
+        # 3시간이었을 때는 04시 회차가 게이트웨이 장애에 걸리자 빨간불이 됐다.
         # 그 뒤에도 어제 치가 없으면 빨간불(실패 메일)로 알린다.
         if datetime.now(KST).hour < WEATHER_GRACE_HOURS:
             print("::warning::날씨 수집 실패 (" + type(e).__name__ + "). 자정 뒤 "
