@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-27T08:41:37+09:00",
+    "generated_at": "2026-12-27T09:06:05+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,27 +9,27 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-27T08:39:21+09:00",
+      "last_success": "2026-12-27T09:03:16+09:00",
       "elapsed_min": 2,
-      "failures_24h": 9,
+      "failures_24h": 8,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-26T23:00:00+09:00",
-      "elapsed_min": 581,
+      "elapsed_min": 606,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 7,
-      "delayed": 1,
-      "delay_rate_pct": 14.3,
-      "avg_delay_min": -5.4
+      "arrived": 10,
+      "delayed": 2,
+      "delay_rate_pct": 20.0,
+      "avg_delay_min": -0.5
     },
     "cumulative": {
-      "arrived": 21609,
-      "delayed": 3277,
+      "arrived": 21612,
+      "delayed": 3278,
       "delay_rate_pct": 15.2,
       "avg_delay_min": 0.4,
       "since": "2026-08-26"
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-27",
-      "arrived": 7,
-      "delay_rate_pct": 14.3,
+      "arrived": 10,
+      "delay_rate_pct": 20.0,
       "rain_mm": null
     }
   ],
@@ -242,13 +242,13 @@
     {
       "name": "진에어",
       "iata": "LJ",
-      "arrived": 1491,
+      "arrived": 1492,
       "delay_rate_pct": 24.5
     },
     {
       "name": "이스타항공",
       "iata": "ZE",
-      "arrived": 2517,
+      "arrived": 2519,
       "delay_rate_pct": 23.4
     },
     {
@@ -356,12 +356,12 @@
     },
     {
       "hour": 8,
-      "arrived": 784,
-      "delay_rate_pct": 5.5
+      "arrived": 786,
+      "delay_rate_pct": 5.6
     },
     {
       "hour": 9,
-      "arrived": 1104,
+      "arrived": 1105,
       "delay_rate_pct": 4.3
     },
     {
