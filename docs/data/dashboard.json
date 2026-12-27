@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-27T15:05:58+09:00",
+    "generated_at": "2026-12-27T15:35:19+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,27 +9,27 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-27T15:03:19+09:00",
+      "last_success": "2026-12-27T15:33:00+09:00",
       "elapsed_min": 2,
       "failures_24h": 9,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-26T23:00:00+09:00",
-      "elapsed_min": 965,
+      "elapsed_min": 995,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 78,
-      "delayed": 19,
-      "delay_rate_pct": 24.4,
-      "avg_delay_min": 7.7
+      "arrived": 82,
+      "delayed": 22,
+      "delay_rate_pct": 26.8,
+      "avg_delay_min": 8.2
     },
     "cumulative": {
-      "arrived": 21680,
-      "delayed": 3295,
+      "arrived": 21684,
+      "delayed": 3298,
       "delay_rate_pct": 15.2,
       "avg_delay_min": 0.4,
       "since": "2026-08-26"
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-27",
-      "arrived": 78,
-      "delay_rate_pct": 24.4,
+      "arrived": 82,
+      "delay_rate_pct": 26.8,
       "rain_mm": null
     }
   ],
@@ -266,14 +266,14 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 4723,
+      "arrived": 4725,
       "delay_rate_pct": 14.0
     },
     {
       "name": "트리니티항공",
       "iata": "TW",
-      "arrived": 2146,
-      "delay_rate_pct": 13.4
+      "arrived": 2147,
+      "delay_rate_pct": 13.5
     },
     {
       "name": "타이거에어 타이완",
@@ -296,8 +296,8 @@
     {
       "name": "에어부산",
       "iata": "BX",
-      "arrived": 1559,
-      "delay_rate_pct": 8.4
+      "arrived": 1560,
+      "delay_rate_pct": 8.5
     },
     {
       "name": "일본항공",
@@ -386,12 +386,12 @@
     },
     {
       "hour": 14,
-      "arrived": 1808,
-      "delay_rate_pct": 18.4
+      "arrived": 1811,
+      "delay_rate_pct": 18.5
     },
     {
       "hour": 15,
-      "arrived": 734,
+      "arrived": 735,
       "delay_rate_pct": 23.0
     },
     {
