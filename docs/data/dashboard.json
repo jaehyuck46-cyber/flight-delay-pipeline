@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-27T09:06:05+09:00",
+    "generated_at": "2026-12-27T09:34:29+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,27 +9,27 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-27T09:03:16+09:00",
-      "elapsed_min": 2,
+      "last_success": "2026-12-27T09:32:43+09:00",
+      "elapsed_min": 1,
       "failures_24h": 8,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-26T23:00:00+09:00",
-      "elapsed_min": 606,
+      "elapsed_min": 634,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 10,
-      "delayed": 2,
-      "delay_rate_pct": 20.0,
-      "avg_delay_min": -0.5
+      "arrived": 12,
+      "delayed": 3,
+      "delay_rate_pct": 25.0,
+      "avg_delay_min": 0.8
     },
     "cumulative": {
-      "arrived": 21612,
-      "delayed": 3278,
+      "arrived": 21614,
+      "delayed": 3279,
       "delay_rate_pct": 15.2,
       "avg_delay_min": 0.4,
       "since": "2026-08-26"
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-27",
-      "arrived": 10,
-      "delay_rate_pct": 20.0,
+      "arrived": 12,
+      "delay_rate_pct": 25.0,
       "rain_mm": null
     }
   ],
@@ -272,8 +272,8 @@
     {
       "name": "트리니티항공",
       "iata": "TW",
-      "arrived": 2139,
-      "delay_rate_pct": 13.3
+      "arrived": 2141,
+      "delay_rate_pct": 13.4
     },
     {
       "name": "타이거에어 타이완",
@@ -361,7 +361,7 @@
     },
     {
       "hour": 9,
-      "arrived": 1105,
+      "arrived": 1107,
       "delay_rate_pct": 4.3
     },
     {
