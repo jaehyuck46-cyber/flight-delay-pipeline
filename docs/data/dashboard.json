@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-28T08:34:54+09:00",
+    "generated_at": "2026-12-28T09:05:13+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,27 +9,27 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-28T08:32:45+09:00",
+      "last_success": "2026-12-28T09:03:05+09:00",
       "elapsed_min": 2,
       "failures_24h": 12,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-27T23:00:00+09:00",
-      "elapsed_min": 574,
+      "elapsed_min": 605,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 7,
-      "delayed": 0,
-      "delay_rate_pct": 0.0,
-      "avg_delay_min": -7.3
+      "arrived": 8,
+      "delayed": 1,
+      "delay_rate_pct": 12.5,
+      "avg_delay_min": -2.9
     },
     "cumulative": {
-      "arrived": 21773,
-      "delayed": 3340,
+      "arrived": 21774,
+      "delayed": 3341,
       "delay_rate_pct": 15.3,
       "avg_delay_min": 0.5,
       "since": "2026-08-26"
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-28",
-      "arrived": 7,
-      "delay_rate_pct": 0.0,
+      "arrived": 8,
+      "delay_rate_pct": 12.5,
       "rain_mm": null
     }
   ],
@@ -296,8 +296,8 @@
     {
       "name": "에어부산",
       "iata": "BX",
-      "arrived": 1565,
-      "delay_rate_pct": 8.6
+      "arrived": 1566,
+      "delay_rate_pct": 8.7
     },
     {
       "name": "일본항공",
@@ -356,8 +356,8 @@
     },
     {
       "hour": 8,
-      "arrived": 791,
-      "delay_rate_pct": 5.6
+      "arrived": 792,
+      "delay_rate_pct": 5.7
     },
     {
       "hour": 9,
