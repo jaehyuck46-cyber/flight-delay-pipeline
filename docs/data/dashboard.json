@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-29T21:25:08+09:00",
+    "generated_at": "2026-12-29T21:35:01+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,26 +9,26 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-29T21:02:44+09:00",
-      "elapsed_min": 22,
+      "last_success": "2026-12-29T21:32:36+09:00",
+      "elapsed_min": 2,
       "failures_24h": 8,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-28T23:00:00+09:00",
-      "elapsed_min": 1345,
+      "elapsed_min": 1355,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 148,
+      "arrived": 150,
       "delayed": 26,
-      "delay_rate_pct": 17.6,
+      "delay_rate_pct": 17.3,
       "avg_delay_min": 2.0
     },
     "cumulative": {
-      "arrived": 22089,
+      "arrived": 22091,
       "delayed": 3428,
       "delay_rate_pct": 15.5,
       "avg_delay_min": 0.6,
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-29",
-      "arrived": 148,
-      "delay_rate_pct": 17.6,
+      "arrived": 150,
+      "delay_rate_pct": 17.3,
       "rain_mm": null
     }
   ],
@@ -254,7 +254,7 @@
     {
       "name": "제주항공",
       "iata": "7C",
-      "arrived": 3334,
+      "arrived": 3335,
       "delay_rate_pct": 21.3
     },
     {
@@ -272,7 +272,7 @@
     {
       "name": "트리니티항공",
       "iata": "TW",
-      "arrived": 2185,
+      "arrived": 2186,
       "delay_rate_pct": 13.5
     },
     {
@@ -421,7 +421,7 @@
     },
     {
       "hour": 21,
-      "arrived": 1836,
+      "arrived": 1838,
       "delay_rate_pct": 14.5
     },
     {
