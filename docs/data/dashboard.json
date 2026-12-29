@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-29T12:33:12+09:00",
+    "generated_at": "2026-12-29T12:46:40+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,26 +9,26 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-29T12:32:08+09:00",
-      "elapsed_min": 1,
+      "last_success": "2026-12-29T12:44:12+09:00",
+      "elapsed_min": 2,
       "failures_24h": 12,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-28T23:00:00+09:00",
-      "elapsed_min": 813,
+      "elapsed_min": 826,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 51,
+      "arrived": 52,
       "delayed": 3,
-      "delay_rate_pct": 5.9,
-      "avg_delay_min": -2.3
+      "delay_rate_pct": 5.8,
+      "avg_delay_min": -2.4
     },
     "cumulative": {
-      "arrived": 21992,
+      "arrived": 21993,
       "delayed": 3405,
       "delay_rate_pct": 15.5,
       "avg_delay_min": 0.6,
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-29",
-      "arrived": 51,
-      "delay_rate_pct": 5.9,
+      "arrived": 52,
+      "delay_rate_pct": 5.8,
       "rain_mm": null
     }
   ],
@@ -254,7 +254,7 @@
     {
       "name": "제주항공",
       "iata": "7C",
-      "arrived": 3321,
+      "arrived": 3322,
       "delay_rate_pct": 21.3
     },
     {
@@ -376,7 +376,7 @@
     },
     {
       "hour": 12,
-      "arrived": 1442,
+      "arrived": 1443,
       "delay_rate_pct": 10.9
     },
     {
