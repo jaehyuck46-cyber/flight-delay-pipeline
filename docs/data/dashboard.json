@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-30T20:35:22+09:00",
+    "generated_at": "2026-12-30T21:04:41+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,27 +9,27 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-30T20:33:00+09:00",
-      "elapsed_min": 2,
+      "last_success": "2026-12-30T21:02:44+09:00",
+      "elapsed_min": 1,
       "failures_24h": 4,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-29T23:00:00+09:00",
-      "elapsed_min": 1295,
+      "elapsed_min": 1324,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 131,
-      "delayed": 28,
-      "delay_rate_pct": 21.4,
-      "avg_delay_min": 3.8
+      "arrived": 138,
+      "delayed": 31,
+      "delay_rate_pct": 22.5,
+      "avg_delay_min": 4.7
     },
     "cumulative": {
-      "arrived": 22252,
-      "delayed": 3464,
+      "arrived": 22259,
+      "delayed": 3467,
       "delay_rate_pct": 15.6,
       "avg_delay_min": 0.7,
       "since": "2026-08-26"
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-30",
-      "arrived": 131,
-      "delay_rate_pct": 21.4,
+      "arrived": 138,
+      "delay_rate_pct": 22.5,
       "rain_mm": null
     }
   ],
@@ -266,7 +266,7 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 4918,
+      "arrived": 4924,
       "delay_rate_pct": 14.6
     },
     {
@@ -320,8 +320,8 @@
     {
       "name": "섬에어",
       "iata": "XU",
-      "arrived": 492,
-      "delay_rate_pct": 3.5
+      "arrived": 493,
+      "delay_rate_pct": 3.4
     },
     {
       "name": "중국국제항공",
@@ -411,17 +411,17 @@
     },
     {
       "hour": 19,
-      "arrived": 1230,
-      "delay_rate_pct": 23.4
+      "arrived": 1232,
+      "delay_rate_pct": 23.5
     },
     {
       "hour": 20,
-      "arrived": 864,
-      "delay_rate_pct": 17.8
+      "arrived": 868,
+      "delay_rate_pct": 17.9
     },
     {
       "hour": 21,
-      "arrived": 1848,
+      "arrived": 1849,
       "delay_rate_pct": 14.5
     },
     {
