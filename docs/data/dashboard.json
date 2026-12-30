@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-30T16:37:12+09:00",
+    "generated_at": "2026-12-30T17:07:22+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,27 +9,27 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-30T16:33:58+09:00",
-      "elapsed_min": 3,
+      "last_success": "2026-12-30T17:03:00+09:00",
+      "elapsed_min": 4,
       "failures_24h": 3,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-29T23:00:00+09:00",
-      "elapsed_min": 1057,
+      "elapsed_min": 1087,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 92,
-      "delayed": 16,
-      "delay_rate_pct": 17.4,
-      "avg_delay_min": 2.6
+      "arrived": 96,
+      "delayed": 17,
+      "delay_rate_pct": 17.7,
+      "avg_delay_min": 3.1
     },
     "cumulative": {
-      "arrived": 22213,
-      "delayed": 3452,
+      "arrived": 22217,
+      "delayed": 3453,
       "delay_rate_pct": 15.5,
       "avg_delay_min": 0.6,
       "since": "2026-08-26"
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-30",
-      "arrived": 92,
-      "delay_rate_pct": 17.4,
+      "arrived": 96,
+      "delay_rate_pct": 17.7,
       "rain_mm": null
     }
   ],
@@ -248,7 +248,7 @@
     {
       "name": "이스타항공",
       "iata": "ZE",
-      "arrived": 2593,
+      "arrived": 2594,
       "delay_rate_pct": 23.5
     },
     {
@@ -266,7 +266,7 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 4906,
+      "arrived": 4909,
       "delay_rate_pct": 14.5
     },
     {
@@ -391,17 +391,17 @@
     },
     {
       "hour": 15,
-      "arrived": 761,
-      "delay_rate_pct": 23.7
+      "arrived": 762,
+      "delay_rate_pct": 23.8
     },
     {
       "hour": 16,
-      "arrived": 1247,
+      "arrived": 1249,
       "delay_rate_pct": 16.5
     },
     {
       "hour": 17,
-      "arrived": 1603,
+      "arrived": 1604,
       "delay_rate_pct": 20.1
     },
     {
