@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-30T18:35:11+09:00",
+    "generated_at": "2026-12-30T19:04:51+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,28 +9,28 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-30T18:32:57+09:00",
-      "elapsed_min": 2,
+      "last_success": "2026-12-30T19:02:53+09:00",
+      "elapsed_min": 1,
       "failures_24h": 4,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-29T23:00:00+09:00",
-      "elapsed_min": 1175,
+      "elapsed_min": 1204,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 112,
-      "delayed": 21,
-      "delay_rate_pct": 18.8,
-      "avg_delay_min": 2.9
+      "arrived": 119,
+      "delayed": 24,
+      "delay_rate_pct": 20.2,
+      "avg_delay_min": 3.3
     },
     "cumulative": {
-      "arrived": 22233,
-      "delayed": 3457,
-      "delay_rate_pct": 15.5,
+      "arrived": 22240,
+      "delayed": 3460,
+      "delay_rate_pct": 15.6,
       "avg_delay_min": 0.6,
       "since": "2026-08-26"
     }
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-30",
-      "arrived": 112,
-      "delay_rate_pct": 18.8,
+      "arrived": 119,
+      "delay_rate_pct": 20.2,
       "rain_mm": null
     }
   ],
@@ -242,7 +242,7 @@
     {
       "name": "진에어",
       "iata": "LJ",
-      "arrived": 1536,
+      "arrived": 1537,
       "delay_rate_pct": 25.6
     },
     {
@@ -254,7 +254,7 @@
     {
       "name": "제주항공",
       "iata": "7C",
-      "arrived": 3355,
+      "arrived": 3357,
       "delay_rate_pct": 21.3
     },
     {
@@ -266,13 +266,13 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 4914,
+      "arrived": 4916,
       "delay_rate_pct": 14.6
     },
     {
       "name": "트리니티항공",
       "iata": "TW",
-      "arrived": 2200,
+      "arrived": 2201,
       "delay_rate_pct": 13.5
     },
     {
@@ -314,7 +314,7 @@
     {
       "name": "전일본공수",
       "iata": "NH",
-      "arrived": 381,
+      "arrived": 382,
       "delay_rate_pct": 4.2
     },
     {
@@ -406,8 +406,8 @@
     },
     {
       "hour": 18,
-      "arrived": 1938,
-      "delay_rate_pct": 22.0
+      "arrived": 1945,
+      "delay_rate_pct": 22.1
     },
     {
       "hour": 19,
