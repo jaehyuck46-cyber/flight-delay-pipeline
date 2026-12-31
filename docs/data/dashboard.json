@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2027-01-01T07:03:36+09:00",
+    "generated_at": "2027-01-01T07:36:22+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,27 +9,27 @@
   },
   "health": {
     "flights": {
-      "last_success": "2027-01-01T07:02:32+09:00",
-      "elapsed_min": 1,
+      "last_success": "2027-01-01T07:33:48+09:00",
+      "elapsed_min": 2,
       "failures_24h": 9,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-31T23:00:00+09:00",
-      "elapsed_min": 483,
+      "elapsed_min": 516,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 0,
-      "delayed": 0,
-      "delay_rate_pct": null,
-      "avg_delay_min": null
+      "arrived": 1,
+      "delayed": 1,
+      "delay_rate_pct": 100.0,
+      "avg_delay_min": 69.0
     },
     "cumulative": {
-      "arrived": 22466,
-      "delayed": 3525,
+      "arrived": 22467,
+      "delayed": 3526,
       "delay_rate_pct": 15.7,
       "avg_delay_min": 0.7,
       "since": "2026-08-26"
@@ -45,12 +45,6 @@
     "visibility_m": 31550
   },
   "daily_trend": [
-    {
-      "date": "2026-12-02",
-      "arrived": 168,
-      "delay_rate_pct": 2.4,
-      "rain_mm": 0.0
-    },
     {
       "date": "2026-12-03",
       "arrived": 175,
@@ -224,6 +218,12 @@
       "arrived": 175,
       "delay_rate_pct": 27.4,
       "rain_mm": 3.0
+    },
+    {
+      "date": "2027-01-01",
+      "arrived": 1,
+      "delay_rate_pct": 100.0,
+      "rain_mm": null
     }
   ],
   "by_airline": [
@@ -248,7 +248,7 @@
     {
       "name": "이스타항공",
       "iata": "ZE",
-      "arrived": 2625,
+      "arrived": 2626,
       "delay_rate_pct": 23.5
     },
     {
@@ -349,6 +349,11 @@
     }
   ],
   "by_hour": [
+    {
+      "hour": 6,
+      "arrived": 1,
+      "delay_rate_pct": 100.0
+    },
     {
       "hour": 7,
       "arrived": 302,
