@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-31T08:34:21+09:00",
+    "generated_at": "2026-12-31T09:04:10+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,26 +9,26 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-31T08:32:46+09:00",
+      "last_success": "2026-12-31T09:02:28+09:00",
       "elapsed_min": 1,
-      "failures_24h": 7,
+      "failures_24h": 6,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-30T23:00:00+09:00",
-      "elapsed_min": 574,
+      "elapsed_min": 604,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 6,
+      "arrived": 10,
       "delayed": 0,
       "delay_rate_pct": 0.0,
-      "avg_delay_min": -12.0
+      "avg_delay_min": -10.0
     },
     "cumulative": {
-      "arrived": 22297,
+      "arrived": 22301,
       "delayed": 3477,
       "delay_rate_pct": 15.6,
       "avg_delay_min": 0.7,
@@ -221,7 +221,7 @@
     },
     {
       "date": "2026-12-31",
-      "arrived": 6,
+      "arrived": 10,
       "delay_rate_pct": 0.0,
       "rain_mm": null
     }
@@ -242,7 +242,7 @@
     {
       "name": "진에어",
       "iata": "LJ",
-      "arrived": 1541,
+      "arrived": 1542,
       "delay_rate_pct": 25.7
     },
     {
@@ -266,13 +266,13 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 4940,
+      "arrived": 4941,
       "delay_rate_pct": 14.7
     },
     {
       "name": "트리니티항공",
       "iata": "TW",
-      "arrived": 2204,
+      "arrived": 2206,
       "delay_rate_pct": 13.5
     },
     {
@@ -356,12 +356,12 @@
     },
     {
       "hour": 8,
-      "arrived": 811,
+      "arrived": 813,
       "delay_rate_pct": 6.0
     },
     {
       "hour": 9,
-      "arrived": 1134,
+      "arrived": 1136,
       "delay_rate_pct": 4.8
     },
     {
