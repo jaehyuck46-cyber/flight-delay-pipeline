@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-31T21:04:04+09:00",
+    "generated_at": "2026-12-31T21:15:36+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,26 +9,26 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-31T21:02:21+09:00",
-      "elapsed_min": 1,
+      "last_success": "2026-12-31T21:13:15+09:00",
+      "elapsed_min": 2,
       "failures_24h": 9,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-30T23:00:00+09:00",
-      "elapsed_min": 1324,
+      "elapsed_min": 1335,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 143,
+      "arrived": 145,
       "delayed": 32,
-      "delay_rate_pct": 22.4,
-      "avg_delay_min": 3.3
+      "delay_rate_pct": 22.1,
+      "avg_delay_min": 3.1
     },
     "cumulative": {
-      "arrived": 22434,
+      "arrived": 22436,
       "delayed": 3509,
       "delay_rate_pct": 15.6,
       "avg_delay_min": 0.7,
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-31",
-      "arrived": 143,
-      "delay_rate_pct": 22.4,
+      "arrived": 145,
+      "delay_rate_pct": 22.1,
       "rain_mm": null
     }
   ],
@@ -296,7 +296,7 @@
     {
       "name": "에어부산",
       "iata": "BX",
-      "arrived": 1612,
+      "arrived": 1614,
       "delay_rate_pct": 8.8
     },
     {
@@ -421,7 +421,7 @@
     },
     {
       "hour": 21,
-      "arrived": 1862,
+      "arrived": 1864,
       "delay_rate_pct": 14.6
     },
     {
