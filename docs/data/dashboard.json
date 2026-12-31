@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-31T12:44:34+09:00",
+    "generated_at": "2026-12-31T13:05:06+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,26 +9,26 @@
   },
   "health": {
     "flights": {
-      "last_success": "2026-12-31T12:42:17+09:00",
-      "elapsed_min": 2,
+      "last_success": "2026-12-31T13:03:13+09:00",
+      "elapsed_min": 1,
       "failures_24h": 8,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-30T23:00:00+09:00",
-      "elapsed_min": 824,
+      "elapsed_min": 845,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 53,
+      "arrived": 56,
       "delayed": 2,
-      "delay_rate_pct": 3.8,
-      "avg_delay_min": -7.7
+      "delay_rate_pct": 3.6,
+      "avg_delay_min": -8.0
     },
     "cumulative": {
-      "arrived": 22344,
+      "arrived": 22347,
       "delayed": 3479,
       "delay_rate_pct": 15.6,
       "avg_delay_min": 0.7,
@@ -221,8 +221,8 @@
     },
     {
       "date": "2026-12-31",
-      "arrived": 53,
-      "delay_rate_pct": 3.8,
+      "arrived": 56,
+      "delay_rate_pct": 3.6,
       "rain_mm": null
     }
   ],
@@ -254,8 +254,8 @@
     {
       "name": "제주항공",
       "iata": "7C",
-      "arrived": 3372,
-      "delay_rate_pct": 21.4
+      "arrived": 3373,
+      "delay_rate_pct": 21.3
     },
     {
       "name": "파라타항공",
@@ -266,7 +266,7 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 4952,
+      "arrived": 4953,
       "delay_rate_pct": 14.6
     },
     {
@@ -326,7 +326,7 @@
     {
       "name": "중국국제항공",
       "iata": "CA",
-      "arrived": 125,
+      "arrived": 126,
       "delay_rate_pct": 1.6
     },
     {
@@ -376,12 +376,12 @@
     },
     {
       "hour": 12,
-      "arrived": 1468,
+      "arrived": 1470,
       "delay_rate_pct": 11.1
     },
     {
       "hour": 13,
-      "arrived": 1673,
+      "arrived": 1674,
       "delay_rate_pct": 17.9
     },
     {
