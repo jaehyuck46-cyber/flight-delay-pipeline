@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2027-01-01T08:02:53+09:00",
+    "generated_at": "2027-01-01T08:33:30+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,26 +9,26 @@
   },
   "health": {
     "flights": {
-      "last_success": "2027-01-01T07:33:48+09:00",
-      "elapsed_min": 29,
+      "last_success": "2027-01-01T08:32:20+09:00",
+      "elapsed_min": 1,
       "failures_24h": 10,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-31T23:00:00+09:00",
-      "elapsed_min": 542,
+      "elapsed_min": 573,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 1,
+      "arrived": 5,
       "delayed": 1,
-      "delay_rate_pct": 100.0,
-      "avg_delay_min": 69.0
+      "delay_rate_pct": 20.0,
+      "avg_delay_min": 12.0
     },
     "cumulative": {
-      "arrived": 22467,
+      "arrived": 22471,
       "delayed": 3526,
       "delay_rate_pct": 15.7,
       "avg_delay_min": 0.7,
@@ -221,8 +221,8 @@
     },
     {
       "date": "2027-01-01",
-      "arrived": 1,
-      "delay_rate_pct": 100.0,
+      "arrived": 5,
+      "delay_rate_pct": 20.0,
       "rain_mm": null
     }
   ],
@@ -254,7 +254,7 @@
     {
       "name": "제주항공",
       "iata": "7C",
-      "arrived": 3388,
+      "arrived": 3390,
       "delay_rate_pct": 21.6
     },
     {
@@ -266,7 +266,7 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 4993,
+      "arrived": 4994,
       "delay_rate_pct": 14.8
     },
     {
@@ -296,8 +296,8 @@
     {
       "name": "에어부산",
       "iata": "BX",
-      "arrived": 1615,
-      "delay_rate_pct": 8.9
+      "arrived": 1616,
+      "delay_rate_pct": 8.8
     },
     {
       "name": "일본항공",
@@ -356,12 +356,12 @@
     },
     {
       "hour": 7,
-      "arrived": 302,
+      "arrived": 303,
       "delay_rate_pct": 0.7
     },
     {
       "hour": 8,
-      "arrived": 813,
+      "arrived": 816,
       "delay_rate_pct": 6.0
     },
     {
