@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2027-01-01T13:34:40+09:00",
+    "generated_at": "2027-01-01T14:05:19+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,27 +9,27 @@
   },
   "health": {
     "flights": {
-      "last_success": "2027-01-01T13:32:32+09:00",
+      "last_success": "2027-01-01T14:02:59+09:00",
       "elapsed_min": 2,
       "failures_24h": 9,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-31T23:00:00+09:00",
-      "elapsed_min": 874,
+      "elapsed_min": 905,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 47,
-      "delayed": 12,
-      "delay_rate_pct": 25.5,
-      "avg_delay_min": 6.4
+      "arrived": 50,
+      "delayed": 13,
+      "delay_rate_pct": 26.0,
+      "avg_delay_min": 5.7
     },
     "cumulative": {
-      "arrived": 22513,
-      "delayed": 3537,
+      "arrived": 22516,
+      "delayed": 3538,
       "delay_rate_pct": 15.7,
       "avg_delay_min": 0.7,
       "since": "2026-08-26"
@@ -221,8 +221,8 @@
     },
     {
       "date": "2027-01-01",
-      "arrived": 47,
-      "delay_rate_pct": 25.5,
+      "arrived": 50,
+      "delay_rate_pct": 26.0,
       "rain_mm": null
     }
   ],
@@ -266,7 +266,7 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 5002,
+      "arrived": 5004,
       "delay_rate_pct": 14.8
     },
     {
@@ -320,7 +320,7 @@
     {
       "name": "섬에어",
       "iata": "XU",
-      "arrived": 498,
+      "arrived": 499,
       "delay_rate_pct": 3.4
     },
     {
@@ -386,13 +386,13 @@
     },
     {
       "hour": 13,
-      "arrived": 1696,
-      "delay_rate_pct": 17.8
+      "arrived": 1697,
+      "delay_rate_pct": 17.9
     },
     {
       "hour": 14,
-      "arrived": 1872,
-      "delay_rate_pct": 18.9
+      "arrived": 1874,
+      "delay_rate_pct": 18.8
     },
     {
       "hour": 15,
