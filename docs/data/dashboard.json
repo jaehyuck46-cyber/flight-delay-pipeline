@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2027-01-01T11:04:42+09:00",
+    "generated_at": "2027-01-01T11:33:58+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,26 +9,26 @@
   },
   "health": {
     "flights": {
-      "last_success": "2027-01-01T11:02:39+09:00",
-      "elapsed_min": 2,
-      "failures_24h": 10,
+      "last_success": "2027-01-01T11:32:20+09:00",
+      "elapsed_min": 1,
+      "failures_24h": 9,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-31T23:00:00+09:00",
-      "elapsed_min": 724,
+      "elapsed_min": 753,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 23,
+      "arrived": 26,
       "delayed": 8,
-      "delay_rate_pct": 34.8,
-      "avg_delay_min": 11.5
+      "delay_rate_pct": 30.8,
+      "avg_delay_min": 10.3
     },
     "cumulative": {
-      "arrived": 22489,
+      "arrived": 22492,
       "delayed": 3533,
       "delay_rate_pct": 15.7,
       "avg_delay_min": 0.7,
@@ -221,8 +221,8 @@
     },
     {
       "date": "2027-01-01",
-      "arrived": 23,
-      "delay_rate_pct": 34.8,
+      "arrived": 26,
+      "delay_rate_pct": 30.8,
       "rain_mm": null
     }
   ],
@@ -248,13 +248,13 @@
     {
       "name": "이스타항공",
       "iata": "ZE",
-      "arrived": 2630,
+      "arrived": 2631,
       "delay_rate_pct": 23.6
     },
     {
       "name": "제주항공",
       "iata": "7C",
-      "arrived": 3392,
+      "arrived": 3393,
       "delay_rate_pct": 21.6
     },
     {
@@ -314,7 +314,7 @@
     {
       "name": "전일본공수",
       "iata": "NH",
-      "arrived": 386,
+      "arrived": 387,
       "delay_rate_pct": 4.1
     },
     {
@@ -376,7 +376,7 @@
     },
     {
       "hour": 11,
-      "arrived": 1707,
+      "arrived": 1710,
       "delay_rate_pct": 9.7
     },
     {
