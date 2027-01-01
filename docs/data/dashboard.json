@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2027-01-01T16:35:13+09:00",
+    "generated_at": "2027-01-01T17:05:02+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,27 +9,27 @@
   },
   "health": {
     "flights": {
-      "last_success": "2027-01-01T16:33:12+09:00",
+      "last_success": "2027-01-01T17:02:52+09:00",
       "elapsed_min": 2,
       "failures_24h": 8,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-31T23:00:00+09:00",
-      "elapsed_min": 1055,
+      "elapsed_min": 1085,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 73,
-      "delayed": 21,
-      "delay_rate_pct": 28.8,
-      "avg_delay_min": 6.6
+      "arrived": 76,
+      "delayed": 22,
+      "delay_rate_pct": 28.9,
+      "avg_delay_min": 6.9
     },
     "cumulative": {
-      "arrived": 22539,
-      "delayed": 3546,
+      "arrived": 22542,
+      "delayed": 3547,
       "delay_rate_pct": 15.7,
       "avg_delay_min": 0.7,
       "since": "2026-08-26"
@@ -221,8 +221,8 @@
     },
     {
       "date": "2027-01-01",
-      "arrived": 73,
-      "delay_rate_pct": 28.8,
+      "arrived": 76,
+      "delay_rate_pct": 28.9,
       "rain_mm": null
     }
   ],
@@ -248,13 +248,13 @@
     {
       "name": "이스타항공",
       "iata": "ZE",
-      "arrived": 2634,
+      "arrived": 2635,
       "delay_rate_pct": 23.6
     },
     {
       "name": "제주항공",
       "iata": "7C",
-      "arrived": 3402,
+      "arrived": 3403,
       "delay_rate_pct": 21.7
     },
     {
@@ -272,8 +272,8 @@
     {
       "name": "트리니티항공",
       "iata": "TW",
-      "arrived": 2227,
-      "delay_rate_pct": 13.7
+      "arrived": 2228,
+      "delay_rate_pct": 13.6
     },
     {
       "name": "타이거에어 타이완",
@@ -401,7 +401,7 @@
     },
     {
       "hour": 16,
-      "arrived": 1262,
+      "arrived": 1265,
       "delay_rate_pct": 16.4
     },
     {
