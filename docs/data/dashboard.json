@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2027-01-01T13:07:29+09:00",
+    "generated_at": "2027-01-01T13:34:40+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,26 +9,26 @@
   },
   "health": {
     "flights": {
-      "last_success": "2027-01-01T13:03:10+09:00",
-      "elapsed_min": 4,
+      "last_success": "2027-01-01T13:32:32+09:00",
+      "elapsed_min": 2,
       "failures_24h": 9,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-31T23:00:00+09:00",
-      "elapsed_min": 847,
+      "elapsed_min": 874,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 41,
+      "arrived": 47,
       "delayed": 12,
-      "delay_rate_pct": 29.3,
-      "avg_delay_min": 8.0
+      "delay_rate_pct": 25.5,
+      "avg_delay_min": 6.4
     },
     "cumulative": {
-      "arrived": 22507,
+      "arrived": 22513,
       "delayed": 3537,
       "delay_rate_pct": 15.7,
       "avg_delay_min": 0.7,
@@ -221,8 +221,8 @@
     },
     {
       "date": "2027-01-01",
-      "arrived": 41,
-      "delay_rate_pct": 29.3,
+      "arrived": 47,
+      "delay_rate_pct": 25.5,
       "rain_mm": null
     }
   ],
@@ -242,7 +242,7 @@
     {
       "name": "진에어",
       "iata": "LJ",
-      "arrived": 1556,
+      "arrived": 1557,
       "delay_rate_pct": 25.9
     },
     {
@@ -266,13 +266,13 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 5000,
+      "arrived": 5002,
       "delay_rate_pct": 14.8
     },
     {
       "name": "트리니티항공",
       "iata": "TW",
-      "arrived": 2224,
+      "arrived": 2226,
       "delay_rate_pct": 13.7
     },
     {
@@ -296,7 +296,7 @@
     {
       "name": "에어부산",
       "iata": "BX",
-      "arrived": 1618,
+      "arrived": 1619,
       "delay_rate_pct": 8.9
     },
     {
@@ -386,8 +386,8 @@
     },
     {
       "hour": 13,
-      "arrived": 1690,
-      "delay_rate_pct": 17.9
+      "arrived": 1696,
+      "delay_rate_pct": 17.8
     },
     {
       "hour": 14,
