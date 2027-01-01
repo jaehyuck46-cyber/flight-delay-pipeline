@@ -23,7 +23,7 @@ from db import get_connection, init_db
 from net import Deadline, get_text
 
 COLLECT_BUDGET_SEC = 75
-WEATHER_GRACE_HOURS = 3   # 00~03시(KST)에 실패하면 경고만, 그 뒤엔 실패 처리
+WEATHER_GRACE_HOURS = 6   # 00~06시(KST)에 실패하면 경고만, 그 뒤엔 실패 처리
 
 # .env 파일에서 API 키를 읽어온다 (collect.py 와 동일한 방식)
 try:
@@ -226,7 +226,7 @@ def collect():
     try:
         items = fetch_asos(y, y, budget_sec=COLLECT_BUDGET_SEC)
     except Exception as e:
-        # 자정 직후 3시간(00~03시 KST)은 다음 회차가 다시 받으면 되니 경고만 남긴다.
+        # 자정 직후 6시간(00~06시 KST)은 다음 회차가 다시 받으면 되니 경고만 남긴다.
         # 그 뒤에도 어제 치가 없으면 빨간불(실패 메일)로 알린다.
         if datetime.now(KST).hour < WEATHER_GRACE_HOURS:
             print("::warning::날씨 수집 실패 (" + type(e).__name__ + "). 자정 뒤 "
