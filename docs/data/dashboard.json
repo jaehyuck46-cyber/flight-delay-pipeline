@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2027-01-01T20:34:36+09:00",
+    "generated_at": "2027-01-01T21:08:08+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,27 +9,27 @@
   },
   "health": {
     "flights": {
-      "last_success": "2027-01-01T20:32:33+09:00",
-      "elapsed_min": 2,
+      "last_success": "2027-01-01T21:03:20+09:00",
+      "elapsed_min": 4,
       "failures_24h": 9,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-31T23:00:00+09:00",
-      "elapsed_min": 1294,
+      "elapsed_min": 1328,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 116,
-      "delayed": 33,
-      "delay_rate_pct": 28.4,
-      "avg_delay_min": 6.0
+      "arrived": 124,
+      "delayed": 37,
+      "delay_rate_pct": 29.8,
+      "avg_delay_min": 6.6
     },
     "cumulative": {
-      "arrived": 22582,
-      "delayed": 3558,
+      "arrived": 22590,
+      "delayed": 3562,
       "delay_rate_pct": 15.8,
       "avg_delay_min": 0.8,
       "since": "2026-08-26"
@@ -221,8 +221,8 @@
     },
     {
       "date": "2027-01-01",
-      "arrived": 116,
-      "delay_rate_pct": 28.4,
+      "arrived": 124,
+      "delay_rate_pct": 29.8,
       "rain_mm": null
     }
   ],
@@ -230,8 +230,8 @@
     {
       "name": "상해항공",
       "iata": "FM",
-      "arrived": 125,
-      "delay_rate_pct": 32.8
+      "arrived": 126,
+      "delay_rate_pct": 33.3
     },
     {
       "name": "에어서울",
@@ -242,7 +242,7 @@
     {
       "name": "진에어",
       "iata": "LJ",
-      "arrived": 1561,
+      "arrived": 1562,
       "delay_rate_pct": 25.9
     },
     {
@@ -266,7 +266,7 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 5028,
+      "arrived": 5031,
       "delay_rate_pct": 14.9
     },
     {
@@ -296,7 +296,7 @@
     {
       "name": "에어부산",
       "iata": "BX",
-      "arrived": 1624,
+      "arrived": 1626,
       "delay_rate_pct": 8.9
     },
     {
@@ -320,7 +320,7 @@
     {
       "name": "섬에어",
       "iata": "XU",
-      "arrived": 500,
+      "arrived": 501,
       "delay_rate_pct": 3.4
     },
     {
@@ -416,17 +416,17 @@
     },
     {
       "hour": 19,
-      "arrived": 1249,
-      "delay_rate_pct": 23.9
+      "arrived": 1252,
+      "delay_rate_pct": 24.1
     },
     {
       "hour": 20,
-      "arrived": 878,
+      "arrived": 881,
       "delay_rate_pct": 17.9
     },
     {
       "hour": 21,
-      "arrived": 1876,
+      "arrived": 1878,
       "delay_rate_pct": 14.9
     },
     {
