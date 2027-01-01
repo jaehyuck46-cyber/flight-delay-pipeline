@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2027-01-01T12:04:53+09:00",
+    "generated_at": "2027-01-01T12:34:34+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,27 +9,27 @@
   },
   "health": {
     "flights": {
-      "last_success": "2027-01-01T12:03:00+09:00",
-      "elapsed_min": 1,
+      "last_success": "2027-01-01T12:32:33+09:00",
+      "elapsed_min": 2,
       "failures_24h": 9,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-31T23:00:00+09:00",
-      "elapsed_min": 784,
+      "elapsed_min": 814,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 28,
-      "delayed": 9,
-      "delay_rate_pct": 32.1,
-      "avg_delay_min": 11.2
+      "arrived": 34,
+      "delayed": 10,
+      "delay_rate_pct": 29.4,
+      "avg_delay_min": 9.5
     },
     "cumulative": {
-      "arrived": 22494,
-      "delayed": 3534,
+      "arrived": 22500,
+      "delayed": 3535,
       "delay_rate_pct": 15.7,
       "avg_delay_min": 0.7,
       "since": "2026-08-26"
@@ -221,8 +221,8 @@
     },
     {
       "date": "2027-01-01",
-      "arrived": 28,
-      "delay_rate_pct": 32.1,
+      "arrived": 34,
+      "delay_rate_pct": 29.4,
       "rain_mm": null
     }
   ],
@@ -242,19 +242,19 @@
     {
       "name": "진에어",
       "iata": "LJ",
-      "arrived": 1555,
+      "arrived": 1556,
       "delay_rate_pct": 25.9
     },
     {
       "name": "이스타항공",
       "iata": "ZE",
-      "arrived": 2631,
+      "arrived": 2632,
       "delay_rate_pct": 23.6
     },
     {
       "name": "제주항공",
       "iata": "7C",
-      "arrived": 3394,
+      "arrived": 3395,
       "delay_rate_pct": 21.6
     },
     {
@@ -272,7 +272,7 @@
     {
       "name": "트리니티항공",
       "iata": "TW",
-      "arrived": 2223,
+      "arrived": 2224,
       "delay_rate_pct": 13.7
     },
     {
@@ -308,7 +308,7 @@
     {
       "name": "피치항공",
       "iata": "MM",
-      "arrived": 770,
+      "arrived": 771,
       "delay_rate_pct": 5.2
     },
     {
@@ -338,7 +338,7 @@
     {
       "name": "중국남방항공",
       "iata": "CZ",
-      "arrived": 128,
+      "arrived": 129,
       "delay_rate_pct": 0.8
     },
     {
@@ -376,12 +376,12 @@
     },
     {
       "hour": 11,
-      "arrived": 1712,
+      "arrived": 1713,
       "delay_rate_pct": 9.8
     },
     {
       "hour": 12,
-      "arrived": 1470,
+      "arrived": 1475,
       "delay_rate_pct": 11.1
     },
     {
