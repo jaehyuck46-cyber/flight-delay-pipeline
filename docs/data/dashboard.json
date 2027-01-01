@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2027-01-01T17:35:09+09:00",
+    "generated_at": "2027-01-01T18:05:10+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,27 +9,27 @@
   },
   "health": {
     "flights": {
-      "last_success": "2027-01-01T17:32:35+09:00",
+      "last_success": "2027-01-01T18:02:46+09:00",
       "elapsed_min": 2,
       "failures_24h": 8,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2026-12-31T23:00:00+09:00",
-      "elapsed_min": 1115,
+      "elapsed_min": 1145,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 81,
-      "delayed": 23,
-      "delay_rate_pct": 28.4,
-      "avg_delay_min": 6.8
+      "arrived": 89,
+      "delayed": 25,
+      "delay_rate_pct": 28.1,
+      "avg_delay_min": 6.0
     },
     "cumulative": {
-      "arrived": 22547,
-      "delayed": 3548,
+      "arrived": 22555,
+      "delayed": 3550,
       "delay_rate_pct": 15.7,
       "avg_delay_min": 0.7,
       "since": "2026-08-26"
@@ -221,8 +221,8 @@
     },
     {
       "date": "2027-01-01",
-      "arrived": 81,
-      "delay_rate_pct": 28.4,
+      "arrived": 89,
+      "delay_rate_pct": 28.1,
       "rain_mm": null
     }
   ],
@@ -266,13 +266,13 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 5015,
-      "delay_rate_pct": 14.8
+      "arrived": 5020,
+      "delay_rate_pct": 14.9
     },
     {
       "name": "트리니티항공",
       "iata": "TW",
-      "arrived": 2229,
+      "arrived": 2231,
       "delay_rate_pct": 13.7
     },
     {
@@ -296,7 +296,7 @@
     {
       "name": "에어부산",
       "iata": "BX",
-      "arrived": 1622,
+      "arrived": 1623,
       "delay_rate_pct": 8.9
     },
     {
@@ -406,12 +406,12 @@
     },
     {
       "hour": 17,
-      "arrived": 1633,
+      "arrived": 1640,
       "delay_rate_pct": 20.5
     },
     {
       "hour": 18,
-      "arrived": 1963,
+      "arrived": 1964,
       "delay_rate_pct": 22.3
     },
     {
