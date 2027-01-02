@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2027-01-02T10:04:07+09:00",
+    "generated_at": "2027-01-02T10:34:33+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,26 +9,26 @@
   },
   "health": {
     "flights": {
-      "last_success": "2027-01-02T10:02:33+09:00",
+      "last_success": "2027-01-02T10:32:34+09:00",
       "elapsed_min": 1,
-      "failures_24h": 12,
+      "failures_24h": 11,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2027-01-01T23:00:00+09:00",
-      "elapsed_min": 664,
+      "elapsed_min": 694,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 18,
+      "arrived": 23,
       "delayed": 1,
-      "delay_rate_pct": 5.6,
-      "avg_delay_min": -6.7
+      "delay_rate_pct": 4.3,
+      "avg_delay_min": -7.9
     },
     "cumulative": {
-      "arrived": 22639,
+      "arrived": 22644,
       "delayed": 3570,
       "delay_rate_pct": 15.8,
       "avg_delay_min": 0.8,
@@ -221,8 +221,8 @@
     },
     {
       "date": "2027-01-02",
-      "arrived": 18,
-      "delay_rate_pct": 5.6,
+      "arrived": 23,
+      "delay_rate_pct": 4.3,
       "rain_mm": null
     }
   ],
@@ -248,7 +248,7 @@
     {
       "name": "이스타항공",
       "iata": "ZE",
-      "arrived": 2646,
+      "arrived": 2648,
       "delay_rate_pct": 23.5
     },
     {
@@ -296,7 +296,7 @@
     {
       "name": "에어부산",
       "iata": "BX",
-      "arrived": 1629,
+      "arrived": 1630,
       "delay_rate_pct": 8.9
     },
     {
@@ -308,7 +308,7 @@
     {
       "name": "피치항공",
       "iata": "MM",
-      "arrived": 774,
+      "arrived": 775,
       "delay_rate_pct": 5.3
     },
     {
@@ -320,7 +320,7 @@
     {
       "name": "섬에어",
       "iata": "XU",
-      "arrived": 501,
+      "arrived": 502,
       "delay_rate_pct": 3.4
     },
     {
@@ -371,7 +371,7 @@
     },
     {
       "hour": 10,
-      "arrived": 1588,
+      "arrived": 1593,
       "delay_rate_pct": 7.6
     },
     {
