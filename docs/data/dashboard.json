@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2027-01-02T16:36:42+09:00",
+    "generated_at": "2027-01-02T17:04:50+09:00",
     "delay_threshold_min": 15,
     "min_airline_flights": 30,
     "ghost_rows_excluded": true,
@@ -9,26 +9,26 @@
   },
   "health": {
     "flights": {
-      "last_success": "2027-01-02T16:32:49+09:00",
-      "elapsed_min": 3,
+      "last_success": "2027-01-02T17:03:06+09:00",
+      "elapsed_min": 1,
       "failures_24h": 14,
       "status": "ok"
     },
     "weather": {
       "last_obs": "2027-01-01T23:00:00+09:00",
-      "elapsed_min": 1056,
+      "elapsed_min": 1084,
       "status": "ok"
     }
   },
   "summary": {
     "today": {
-      "arrived": 94,
+      "arrived": 97,
       "delayed": 7,
-      "delay_rate_pct": 7.4,
-      "avg_delay_min": -5.0
+      "delay_rate_pct": 7.2,
+      "avg_delay_min": -4.8
     },
     "cumulative": {
-      "arrived": 22715,
+      "arrived": 22718,
       "delayed": 3576,
       "delay_rate_pct": 15.7,
       "avg_delay_min": 0.7,
@@ -221,8 +221,8 @@
     },
     {
       "date": "2027-01-02",
-      "arrived": 94,
-      "delay_rate_pct": 7.4,
+      "arrived": 97,
+      "delay_rate_pct": 7.2,
       "rain_mm": null
     }
   ],
@@ -266,13 +266,13 @@
     {
       "name": "대한항공",
       "iata": "KE",
-      "arrived": 5074,
+      "arrived": 5075,
       "delay_rate_pct": 14.9
     },
     {
       "name": "트리니티항공",
       "iata": "TW",
-      "arrived": 2246,
+      "arrived": 2247,
       "delay_rate_pct": 13.7
     },
     {
@@ -308,7 +308,7 @@
     {
       "name": "피치항공",
       "iata": "MM",
-      "arrived": 778,
+      "arrived": 779,
       "delay_rate_pct": 5.3
     },
     {
@@ -401,12 +401,12 @@
     },
     {
       "hour": 16,
-      "arrived": 1270,
-      "delay_rate_pct": 16.5
+      "arrived": 1272,
+      "delay_rate_pct": 16.4
     },
     {
       "hour": 17,
-      "arrived": 1642,
+      "arrived": 1643,
       "delay_rate_pct": 20.5
     },
     {
